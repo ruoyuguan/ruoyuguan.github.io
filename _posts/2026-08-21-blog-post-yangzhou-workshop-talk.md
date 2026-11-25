@@ -2,8 +2,8 @@
 title: "Oral Presentation at the 2026 Mid-Year Workshop on Space Gravitational-Wave Detection (Yangzhou)"
 date: 2026-08-21
 news: true
-description: "Slides and notes from Ruo-Yu Guan's July 2026 Yangzhou workshop presentation on Galactic binary residuals in LISA stochastic-background inference; the related paper is now accepted in Physical Review D."
-excerpt: "On July 31, I presented our work on the residual Galactic-binary foreground and LISA SGWB inference in Yangzhou. Update (November 6, 2026): the related paper is accepted for publication in Physical Review D."
+description: "Slides and notes from Ruo-Yu Guan's July 2026 Yangzhou workshop presentation on Galactic binary residuals in LISA stochastic-background inference; the related paper was published in Physical Review D 114, 103055 (2026) on November 25, 2026."
+excerpt: "On July 31, I presented our work on the residual Galactic-binary foreground and LISA SGWB inference in Yangzhou. Update (November 25, 2026): the related paper was published in Physical Review D 114, 103055 (2026)."
 permalink: /posts/2026/08/yangzhou-workshop-talk/
 tags:
   - gravitational-waves
@@ -11,6 +11,8 @@ tags:
   - conference
   - presentation
 ---
+
+**Status update (November 25, 2026):** The paper discussed in this presentation has been published in *Physical Review D* **114**, 103055 (2026) ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). The earlier acceptance update and the account below describe the workshop and the preprint available at that time.
 
 **Status update (November 6, 2026):** The paper discussed in this presentation has been accepted for publication in *Physical Review D* ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). The account below describes the workshop and the preprint available at that time.
 

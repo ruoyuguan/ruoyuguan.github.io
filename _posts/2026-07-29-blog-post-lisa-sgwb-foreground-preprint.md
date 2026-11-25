@@ -2,8 +2,8 @@
 title: "New Preprint: How Accurately Must the Residual Galactic-Binary Foreground Be Characterized for LISA SGWB Inference?"
 date: 2026-07-29
 news: true
-description: "Our preprint on the residual Galactic-binary foreground in LISA SGWB inference, with an update on its acceptance in Physical Review D."
-excerpt: "Our paper studies the residual Galactic-binary foreground in LISA stochastic-background inference under a catalog-level power model. Update (November 6, 2026): accepted for publication in Physical Review D."
+description: "Our preprint on the residual Galactic-binary foreground in LISA SGWB inference, now published in Physical Review D 114, 103055 (2026)."
+excerpt: "Our paper studies the residual Galactic-binary foreground in LISA stochastic-background inference under a catalog-level power model. Update (November 25, 2026): published in Physical Review D 114, 103055 (2026)."
 permalink: /posts/2026/07/lisa-sgwb-foreground-preprint/
 tags:
   - gravitational-waves
@@ -11,6 +11,8 @@ tags:
   - preprint
   - arXiv
 ---
+
+**Status update (November 25, 2026):** This paper has been published in *Physical Review D* **114**, 103055 (2026) ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). The earlier acceptance update and original preprint announcement follow.
 
 **Status update (November 6, 2026):** This paper has been accepted for publication in *Physical Review D* ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). Volume and article number have not yet been assigned. The original preprint announcement follows.
 

@@ -2,7 +2,7 @@
 layout: archive
 title: "CV"
 description: "Academic CV of Ruo-Yu Guan: research interests, education, publications, research experience, presentations, memberships, and skills."
-last_updated: 2026-11-13
+last_updated: 2026-11-25
 cv_pdf_url: /files/ruoyuguan-cv.pdf
 permalink: /cv/
 author_profile: true
@@ -92,7 +92,7 @@ redirect_from:
 
 ## Publications
 
-1. **Ruo-Yu Guan** and Yan Wang, [Residual Galactic binary foreground in LISA stochastic gravitational-wave background inference: Source power concentration and spectral degeneracy]({{ '/publications/residual-galactic-binary-foreground-lisa/' | relative_url }}), *Physical Review D*, accepted (2026).<br>
+1. **Ruo-Yu Guan** and Yan Wang, [Residual Galactic binary foreground in LISA stochastic gravitational-wave background inference: Source power concentration and spectral degeneracy]({{ '/publications/residual-galactic-binary-foreground-lisa/' | relative_url }}), *Physical Review D* **114**, 103055 (2026).<br>
    DOI: [10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l) · [arXiv:2607.25349](https://arxiv.org/abs/2607.25349) · [Code &amp; Data (Zenodo)](https://doi.org/10.5281/zenodo.23979478)
 2. **Ruo-Yu Guan**, Fei-Fei Wang, and Yuan-Chuan Zou, [Hurst index of gamma-ray burst light curves and its statistical study]({{ '/publications/grb-hurst-index/' | relative_url }}), *Journal of High Energy Astrophysics* **51**, 100559 (2026).<br>
    DOI: [10.1016/j.jheap.2026.100559](https://doi.org/10.1016/j.jheap.2026.100559)

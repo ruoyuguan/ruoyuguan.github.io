@@ -20,7 +20,7 @@ My research focuses on space-based gravitational-wave astrophysics, particularly
 
 ## Residual Foreground and SGWB Inference
 
-**Completed research.** In our [study of residual foreground power in LISA SGWB inference]({{ '/publications/residual-galactic-binary-foreground-lisa/' | relative_url }}), accepted for publication in *Physical Review D* (2026), Yan Wang and I construct a catalog-level residual power spectrum using LISA Data Challenge 2A injections and the Erebor injection–recovery match.
+**Completed research.** In our [study of residual foreground power in LISA SGWB inference]({{ '/publications/residual-galactic-binary-foreground-lisa/' | relative_url }}), published in *Physical Review D* (2026), Yan Wang and I construct a catalog-level residual power spectrum using LISA Data Challenge 2A injections and the Erebor injection–recovery match.
 
 The study examines two distinct effects: non-Gaussianity arising from discrete sources and spectral degeneracy with an SGWB. For sums of source signals with independent random phases, excess kurtosis quantifies the departure from Gaussianity. Instrumental noise and fiducial SGWB power dilute this signature in most frequency bins. The residual spectrum also overlaps with an isotropic power-law SGWB in the mean binned power, and we quantify this spectral degeneracy using a local Fisher information matrix for the SGWB amplitude and residual-power factor.
 
