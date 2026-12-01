@@ -12,9 +12,7 @@ tags:
   - arXiv
 ---
 
-**Status update (November 25, 2026):** This paper has been published in *Physical Review D* **114**, 103055 (2026) ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). The earlier acceptance update and original preprint announcement follow.
-
-**Status update (November 6, 2026):** This paper has been accepted for publication in *Physical Review D* ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). Volume and article number have not yet been assigned. The original preprint announcement follows.
+**Status update (November 25, 2026):** This paper has been published in *Physical Review D* **114**, 103055 (2026) ([DOI:10.1103/4779-jw6l](https://doi.org/10.1103/4779-jw6l)). The original preprint announcement follows.
 
 I'm pleased to share our new preprint on arXiv, written with my supervisor and co-author, Prof. Yan Wang.
 
@@ -26,7 +24,7 @@ Under our baseline assumptions, marginalizing over the dimensionless residual-po
 
 Preprint: [arXiv:2607.25349](https://arxiv.org/abs/2607.25349)
 
-[Publication details and BibTeX]({{ '/publications/residual-galactic-binary-foreground-lisa/' | relative_url }}) · [Code & Data (Zenodo)](https://doi.org/10.5281/zenodo.23979478) · [Yangzhou workshop presentation and slides]({{ '/talks/2026-07-31-yangzhou-sgwforeground-talk' | relative_url }})
+[Publication details and BibTeX]({{ '/publications/residual-galactic-binary-foreground-lisa/' | relative_url }}) · [Code & Data (Zenodo)](https://doi.org/10.5281/zenodo.23979478) · [Yangzhou workshop presentation and slides]({{ '/talks/2026-07-31-yangzhou-sgwforeground-talk' | relative_url }}) · [ISRA 2026 poster]({{ '/talks/2026-12-07-isra-2026-poster' | relative_url }})
 
 Comments and feedback are very welcome.
 
