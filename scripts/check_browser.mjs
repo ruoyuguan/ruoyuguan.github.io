@@ -235,7 +235,7 @@ try {
   await research.waitForSelector('mjx-container', { timeout: 20000 });
   assert.ok(await research.locator('mjx-container').count() > 5, 'Publication equations render');
   assert.ok(await research.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Publication mobile layout');
-  await research.screenshot({ path: `${output}/preprint-390-dark.png`, fullPage: true });
+  await research.screenshot({ path: `${output}/publication-390-dark.png`, fullPage: true });
   await research.goto(site + '/posts/2026/05/scientific-textbook-proofreading-skill-pre-release/', { waitUntil: 'networkidle' });
   assert.ok(await research.locator('.page__toc').isVisible(), 'TOC in dark theme');
   assert.ok(await research.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Dark mobile TOC layout');

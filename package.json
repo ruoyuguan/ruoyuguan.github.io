@@ -17,10 +17,7 @@
     "Robert Zupko"
   ],
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/academicpages/academicpages.github.io/issues"
-  },
-  "homepage": "https://github.com/academicpages/academicpages.github.io",
+  "homepage": "https://ruoyuguan.github.io",
   "engines": {
     "node": ">=20"
   },

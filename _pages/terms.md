@@ -1,7 +1,7 @@
 ---
 permalink: /terms/
 title: "Terms and Privacy Policy"
-modified: 2026-11-13
+modified: 2026-12-01
 description: "Privacy information and analytics preferences for Ruo-Yu Guan's personal website."
 ---
 
@@ -33,4 +33,4 @@ This site is hosted on **GitHub Pages**. GitHub may log standard technical infor
 
 ### Contact
 
-If you have any questions about this policy, you can reach me at the email address shown in the sidebar.
+If you have any questions about this policy, you can reach me at [{{ site.author.email }}](mailto:{{ site.author.email }}).
