@@ -29,7 +29,7 @@ description: 'A catalog-level study of residual Galactic binary power, source di
 summary: 'Using LISA Data Challenge 2A injections and the Erebor injection–recovery match, we study residual Galactic binary power, non-Gaussian signatures of source discreteness, and spectral degeneracy with an isotropic stochastic background. Numerical forecasts are conditional on the catalog-level model and adopted covariance assumptions.'
 citation: 'Ruo-Yu Guan and Yan Wang (2026). “Residual Galactic binary foreground in LISA stochastic gravitational-wave background inference: Source power concentration and spectral degeneracy.” Physical Review D, 114, 103055. https://doi.org/10.1103/4779-jw6l. arXiv:2607.25349 [astro-ph.HE].'
 related_talks:
-  - title: 'ISRA 2026 scheduled poster presentation'
+  - title: 'ISRA 2026 poster presentation'
     url: /talks/2026-12-07-isra-2026-poster
   - title: 'Yangzhou workshop oral presentation (2026)'
     url: /talks/2026-07-31-yangzhou-sgwforeground-talk

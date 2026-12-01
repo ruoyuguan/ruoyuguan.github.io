@@ -186,7 +186,7 @@ redirect_from:
     <span class="cv-right">Dec. 2026</span>
   </div>
   <div class="cv-sub">
-    <span class="cv-sub-left">Scheduled poster presentation: “Residual Galactic binary foreground in LISA stochastic gravitational-wave background inference”</span>
+    <span class="cv-sub-left">Poster presentation: “Residual Galactic binary foreground in LISA stochastic gravitational-wave background inference”</span>
   </div>
   <div class="cv-note"><em>Shanghai, China</em> · <a href="{{ '/talks/2026-12-07-isra-2026-poster' | relative_url }}">Presentation and poster</a></div>
 </div>
