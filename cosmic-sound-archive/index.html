@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<title>The Milky Way · Cosmic Sound Archive</title>
+<link rel="canonical" href="https://ruoyuguan.github.io/cosmic-sound-archive/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Milky Way · Cosmic Sound Archive">
+<meta property="og:description" content="Explore the Milky Way, find three pairs of white dwarfs and hear a simulation of their gravitational waves.">
+<meta property="og:url" content="https://ruoyuguan.github.io/cosmic-sound-archive/">
+<meta property="og:image" content="https://ruoyuguan.github.io/cosmic-sound-archive/cover.webp">
+<meta property="og:image:alt" content="Gold starlight and a band of dark dust on the cover of The Milky Way, CSA 001.">
+<meta name="description" content="A record made from the orbits of white dwarfs and a simulation of our Galaxy. Listen, explore the physics and make a mix.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230c0d0f' stroke='%23e4bc7c'/%3E%3Cpath d='M16 7 25 22H7Z' fill='none' stroke='%23e4bc7c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.mjs"></script>
+</head>
+<body>
+<section id="boot" aria-label="Opening the record">
+ <p class="eyebrow">Cosmic Sound Archive</p>
+ <h1>The Milky Way</h1>
+ <p>Please enable JavaScript to open the record. If the player does not appear, check your connection and reload the page.</p>
+ <a href="./" id="restart" class="link">Reload the record</a>
+</section>
+<div id="record" hidden inert>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z M16 8Q20 12 16 16 M19 5Q25 12 19 19"/></symbol>
+<symbol id="i-quiet" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z M16 9L22 15 M22 9L16 15"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></symbol>
+<symbol id="i-logo" viewBox="0 0 48 48"><g stroke-width="1.15">
+<circle cx="24" cy="24" r="22"/><path d="M40 13A19 19 0 1 0 39 36M38 17A16 16 0 1 0 37 34M36 21A13 13 0 1 0 34 32M33 24A10 10 0 1 0 31 30"/><circle cx="24" cy="24" r="1.2" fill="currentColor"/></g></symbol>
+</svg>
+<a class="skip" href="#content">Skip to record</a>
+<a class="skip" href="#player">Skip to player</a>
+<header class="mast">
+ <button class="brand" data-view="listen" aria-label="Cosmic Sound Archive"><svg aria-hidden="true"><use href="#i-logo"/></svg>Cosmic Sound Archive</button>
+ <nav aria-label="Record">
+  <button data-view="listen" aria-current="page">Listen</button>
+  <button data-view="explore">Explore</button>
+  <button data-view="create">Create</button>
+  <button data-view="notes">Sleeve notes</button>
+ </nav>
+ <button id="chinese" lang="zh-Hans">中文</button>
+</header>
+<main id="content" tabindex="-1">
+<h1 id="viewTitle" class="sr" hidden></h1>
+<section id="listen" class="page hero" aria-labelledby="album">
+ <figure>
+  <div class="jacket">
+   <span class="disc" aria-hidden="true"></span>
+   <button class="cover" data-view="explore" aria-label="Enter the Milky Way">
+    <img src="./cover.webp" width="1254" height="1254" alt="The Milky Way album cover, CSA 001. A golden band of stars crosses a dark sky above a small triangle of light.">
+    <span id="missingArt" hidden>Cover unavailable<br>Explore the galaxy ↗</span>
+   </button>
+  </div>
+ </figure>
+ <div class="intro">
+  <p class="eyebrow">CSA 001 <i></i> Simulation</p>
+  <h1 id="album">The Milky Way</h1>
+  <p class="lead">Two white dwarfs orbit each other, sending out gravitational waves. Hear how millions of faint signals blend together.</p>
+  <div class="lengths" role="group" aria-label="Listening length">
+   <button data-length="H1" aria-pressed="true">16 sec</button>
+   <button data-length="F1" aria-pressed="false">25 min</button>
+   <button data-length="F2" aria-pressed="false">Continuous</button>
+  </div>
+  <div class="actions"><button class="heroPlay" data-play disabled><span class="round"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span id="heroText">Play sample</span></button>
+  <button id="openGalaxy" class="link"><span>Enter galaxy</span> <svg aria-hidden="true"><use href="#i-up"/></svg></button></div>
+  <div class="sleeveLinks"><p class="small" id="caption">Simulated sound · Mono · 16 seconds</p><button id="guide" class="link"><span>Take the tour</span> <svg aria-hidden="true"><use href="#i-up"/></svg></button></div>
+ </div>
+</section>
+<section id="create" class="page inside" aria-labelledby="mix-title" hidden>
+ <div class="intro">
+  <p class="eyebrow">CSA 001 <i></i> Create</p>
+  <h2 id="mix-title">Your mix</h2>
+  <p class="lead">Keep the full galaxy or bring a single pair forward. Each fader changes only its own layer.</p>
+  <button class="link" data-view="listen">← Back to the record</button>
+ </div>
+ <div>
+  <div class="line"><h3 id="mixName">Galaxy &amp; binaries</h3><button class="link" id="reset">Reset mix</button></div>
+  <div id="mixers"></div>
+  <div id="single" hidden><p></p><button id="toMix" class="outline">Switch to the four-layer mix</button></div>
+  <p class="small" id="mixHint">Solo one or more layers. Mute takes priority. There is no automatic gain adjustment.</p>
+  <div class="save"><button class="outline" id="save">Save here</button><button class="outline" id="restore">Restore</button><button class="outline" id="copy">Copy mix link</button><button class="link" id="forget">Forget</button></div>
+  <p class="small">Save one mix, volume and position in this browser. Find it in the track menu next time. Anyone with your mix link can open those settings. Playback starts only when they press Play.</p>
+  <div id="fallback" hidden><label>Mix link<input id="copyField" readonly></label></div>
+  <p role="status" id="feedback"></p>
+ </div>
+</section>
+<section class="page desk" id="desk" hidden aria-labelledby="deskTitle">
+ <div class="deskRecord">
+  <img width="1254" height="1254" src="./cover.webp" alt="The Milky Way record sleeve">
+  <div>
+   <p class="eyebrow" id="deskLabel"></p>
+   <h2 id="deskTitle">The Milky Way</h2>
+   <p id="deskSetting" class="small"></p>
+  </div>
+ </div>
+ <div class="deskClock">
+  <p class="micro" id="deskState"></p>
+  <div id="deskTime"></div>
+  <p class="small" id="deskHint"></p>
+  <button class="link" data-view="listen">Return to record</button>
+ </div>
+</section>
+<section id="explore" class="page field" aria-label="Explore the record" hidden>
+ <div class="fieldnav" role="group" aria-label="Explore views">
+  <button data-pane="galaxy" aria-pressed="true">Galaxy</button>
+  <button data-pane="orbits" aria-pressed="false">Orbits</button>
+  <button data-pane="tour" aria-pressed="false">Sound tour</button>
+  <button data-pane="trace" aria-pressed="false">History</button>
+ </div>
+ <div id="galaxy" hidden>
+   <div id="spaceBoot" role="status"><p class="eyebrow">CSA 001 · The Milky Way</p>
+    <p id="spaceMessage">Opening the galaxy…</p>
+    <button class="outline" id="spaceRetry" hidden>Try again</button>
+    <button class="link" id="spaceSkip">Go to binary orbits ↗</button>
+   </div>
+   <div id="atlas" hidden></div>
+  </div>
+  <div id="orbits" class="observatory" hidden>
+  <div>
+   <div id="orbitWaypoint"><span></span><span></span></div><div class="window">
+    <canvas id="space" width="900" height="640" tabindex="0" aria-describedby="cameraHelp" aria-label="Illustrated orbit. Use arrow keys to rotate, plus and minus to zoom, and Enter to select a star."></canvas>
+    <div class="legend"><span id="orbitMode">Orbit model</span><span id="orbitTime"></span></div>
+    <div id="component" aria-live="polite"></div>
+   </div>
+   <button id="pointSolo" class="link" hidden></button>
+   <div id="pulse" hidden>
+    <div><p class="small">Pulse before mixing</p><span id="pulseLevel"></span></div>
+    <svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true">
+     <path class="zero" d="M0 23 H300"/>
+     <path id="pulseShape"/>
+     <path id="pulseCursor"/>
+    </svg>
+    <p class="small" id="pulseScale"></p>
+   </div>
+   <div id="orbitPractice" role="group" aria-label="Silent orbit preview">
+  <button id="demoPlay" class="link">Watch one orbit</button>
+  <input
+    id="phaseScrub"
+    aria-label="Trace one orbit without sound"
+    type="range"
+    min="0"
+    max="1000"
+    step="1"
+    value="0"
+  />
+  <span id="demoProgress">0%</span>
+  <button id="demoReset" disabled>Reset</button>
+</div>
+<p class="small" id="previewCaption"></p>
+<div class="camera">
+    <button id="left" aria-label="Rotate orbit left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.2 7M4 4v6h6"/></svg></button><button id="right" aria-label="Rotate orbit right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-2.2 7M20 4v6h-6"/></svg></button>
+    <button id="out" aria-label="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="in" aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="center">Reset</button><button id="flat" aria-pressed="false">2D</button>
+   </div>
+   <p class="small" id="cameraHelp">Drag sideways or use arrow keys to turn. Select a star for its mass. The camera never changes the sound.</p>
+
+  </div>
+  <div class="inspector">
+   <p class="eyebrow">White dwarfs</p>
+   <h2 id="system"></h2>
+   <p id="systemStory"></p>
+   <div id="systems" class="save" role="group" aria-label="Choose an orbit"></div>
+   <dl id="orbitStats"></dl>
+   <p class="small" id="orbitScale"></p><p id="connection"></p>
+   <div class="pairActions"><button class="outline" id="isolate"></button><button class="link" id="backGalaxy">← Galaxy map</button></div>
+   <p class="small" id="orbitLimit">Circular model at 48× orbital speed. Mass sets the relative orbit sizes. Star sizes, viewing angle and phases are illustrative. The background is decorative.</p>
+   <details id="locator">
+    <summary>Where are these pairs?</summary>
+    <p class="small">Choose a pair to view its orbit. The dots show directions on the sky, with no distance scale. Your mix stays the same.</p>
+    <div class="skyChart">
+     <div class="latitudes" aria-hidden="true"><span>+90°</span><span>0°</span><span>−90°</span></div>
+     <div id="directions" role="group" aria-label="Galactic directions"></div>
+     <div class="longitudes" aria-hidden="true"><span>0°</span><span>180°</span><span>360°</span></div>
+    </div>
+    <p id="coordinates" aria-live="polite"></p>
+    <p class="small">Galactic longitude increases to the right and latitude increases upward. The horizontal center line is the plane of the Milky Way. Positions come from Kupfer et al., Table 1 in the sleeve notes.</p>
+   </details>
+  </div>
+ </div>
+ <div id="tour" hidden>
+  <div class="tourTitle"><h2 id="tourTitle">From a pair to a galaxy</h2><button class="outline" id="language">中文</button><p class="small" id="tourHelp"></p></div>
+  <div class="steps"></div>
+  <div id="beatDiagram">
+   <div class="line"><h3 id="beatTitle" tabindex="-1">When two tones meet</h3><span class="micro">A2</span></div>
+   <div class="chart">
+    <svg viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true"><path id="beatWave"/><path id="beatMark"/><path id="beatCursor"/></svg>
+    <div class="ticks"><span>0 s</span><span id="minimum"></span><span id="maximum"></span><span>16 s</span></div>
+   </div>
+   <p id="beatText"></p>
+  </div>
+  <details id="mapGuide">
+  <summary>Explore the galaxy · 走进银河系</summary>
+  <div lang="zh-Hans">
+    <p>
+      沿着封面的金色尘带走进银河系。选择 Find the Sun
+      找到太阳。星光和尘埃是艺术示意，只有带名字的地标按天文资料定位。Layers 里的 White dwarf pairs
+      是模拟群体，亮点的数量不代表引力波的强弱。
+    </p>
+    <p>
+      试试 J2029。两颗致密的星核大约每 21 分钟绕一圈。我们知道望远镜该指向哪里，却很难测准距离。点
+      compare 切换估计，观察标记沿同一条视线移动。带端点的金线表示文献给出的距离不确定性。
+    </p>
+    <p>
+      进入 Enter
+      orbit，画面从银河切换到这对双星的轨道。未播放时可以静音观察一圈或拖动进度，留意一圈里的两次脉动。在四层混音里，Solo
+      只保留这一对双星的声部，Clear solo 退出独听。播放要按播放键。声音来自模型和创作处理。
+    </p>
+  </div>
+  <div lang="en">
+    <p>
+      Choose Find the Sun, then J2029. Compare the distance estimates and watch the marker move along the
+      same line of sight. Enter its orbit and trace one turn. In the four-layer mix, look for two pulses
+      per turn. You can do all of this in silence.
+    </p>
+  </div>
+  <button id="visitGalaxy" class="link">Enter galaxy ↗</button>
+</details>
+<details id="script"><summary id="readAloud"></summary>
+   <p id="scriptEn" lang="en">A white dwarf is the dense core left when a star like the Sun runs out of fuel. Two of them can orbit each other, sending tiny ripples through space. We speed up a model of those ripples to get one steady tone. Add a second pair with almost the same frequency. The two tones reinforce each other, then nearly cancel. Listen for the dip near six seconds. In our galaxy, many signals overlap. Even a detector can have trouble telling them apart. The last sound represents that crowd using a simulation.</p>
+   <p id="scriptZh" lang="zh-Hans">像太阳这样的恒星耗尽燃料后，会留下致密的星核，叫白矮星。两颗白矮星互相绕转，能让空间产生微小的涟漪，这就是引力波。把模型里的涟漪加快，就能听到一个稳定的音。再加一对频率很接近的双星，两个音有时互相增强，有时几乎抵消。留心第六秒附近，声音会变弱。银河系里，许多微弱的信号交织在一起，连探测器也很难逐一分清。最后一段用模拟的声音表现这种叠加。</p>
+  </details>
+ </div>
+ <div id="trace" class="inside" hidden>
+  <div class="intro">
+   <p class="eyebrow">Listening history</p>
+   <h2>What did I hear?</h2>
+   <p class="lead">Revisit the most recent settings that played. Follow changes in track, level or position. During a drag, we skip intermediate levels that had no time to settle.</p>
+   <p class="small">The last eight settings stay in this tab until you reload. Nothing is uploaded.</p>
+   <button class="link" data-view="notes">Read the sleeve notes ↗</button>
+  </div>
+  <article>
+   <label for="history" class="small">Listening segment</label>
+   <div class="select"><select id="history"></select></div>
+   <label class="moment" hidden>Inspect this segment <span id="momentText"></span><input type="range" id="moment" aria-label="Inspect this segment" min="0" step=".001"></label>
+   <div id="receipt"></div>
+   <button id="recall" class="outline" hidden>Load this moment paused</button>
+  </article>
+ </div>
+</section>
+
+<section id="notes" class="inside page" aria-labelledby="notes-title" hidden>
+ <div class="intro">
+  <p class="eyebrow">CSA 001 <i></i> Simulation</p>
+  <h2 id="notes-title">Sleeve notes</h2>
+  <p class="lead">A white dwarf is a star’s dense remnant. When two orbit each other, they send ripples through space. We turn models of those ripples into sound.</p>
+  <button class="link" data-view="listen">← Back to the record</button>
+ </div>
+ <article>
+  <h3>On the turntable</h3>
+  <p id="description"></p>
+  <p>These sounds are simulations and creative interpretations. We have no recording of gravitational waves from these stars. The sleeve is artwork. Its points of light have no catalog coordinates.</p>
+  <p>Use the track menu in the player to compare the sound studies. H1, F1 and F2 share four adjustable layers. The other tracks have fixed mixes.</p>
+  <button class="link" id="what">What did I hear? ↗</button>
+  <details id="atlasNotes">
+  <summary>Map &nbsp; Inside the Milky Way</summary>
+  <p>
+    Looking out from Earth tells us where to point a telescope. To place a star in three dimensions, we
+    also need to know how far away it is. The same patch of sky can hold stars that are thousands of
+    light-years apart.
+  </p>
+  <p>
+    <b>Three landmarks.</b> We use Galactic longitude and latitude from
+    <a href="https://arxiv.org/pdf/2302.12719#page=5" target="_blank" rel="noopener"
+      >Kupfer et al. (2024), Table 1</a
+    >. Distances below are in parsecs. One parsec is about 3.26 light-years.
+  </p>
+  <table>
+    <caption>
+      Distance from the Sun (pc)
+    </caption>
+    <thead>
+      <tr>
+        <th>Pair</th>
+        <th>Gaia + prior</th>
+        <th>Stellar model</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>J1539</td>
+        <td>2,469 ± 1,253</td>
+        <td>2,340 ± 140</td>
+      </tr>
+      <tr>
+        <td>J0651</td>
+        <td>958 ± 370</td>
+        <td>1,000 ± 100</td>
+      </tr>
+      <tr>
+        <td>J2029</td>
+        <td>1,095 ± 644</td>
+        <td>2,020 ± 150</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    The first method uses Gaia DR3 parallax and an assumed distribution of distances. This prior
+    dominates J1539 and J2029. Its exponential length is 795 pc for J1539 and 400 pc for the other two.
+    Adapted from
+    <a href="https://arxiv.org/pdf/2302.12719#page=8" target="_blank" rel="noopener"
+      >Kupfer et al., Table 2</a
+    >,
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+  </p>
+  <p>
+    The second method uses spectroscopy for J1539 and J2029 (<a
+      href="https://arxiv.org/pdf/2009.02567#page=13"
+      target="_blank"
+      rel="noopener"
+      >Burdge et al. 2020, Table 4</a
+    >) and brightness for J0651 (<a
+      href="https://doi.org/10.1088/2041-8205/737/1/L23"
+      target="_blank"
+      rel="noopener"
+      >Brown et al. 2011</a
+    >). Each depends on a model of the stars. The line with end caps spans the published ± values for the
+    chosen estimate. Systematic errors can be larger. These segments show distance uncertainty only. We
+    do not reconstruct probability distributions.
+  </p>
+  <p>
+    Distances are measured from the Sun, 8.15 kiloparsecs from the center in this map (<a
+      href="https://arxiv.org/abs/1910.03357"
+      target="_blank"
+      rel="noopener"
+      >Reid et al. 2019</a
+    >). We place the Sun in the Galactic plane, ignoring its small height. The x axis points toward
+    longitude 0°, y toward 90° and z toward Galactic north. The scale bar applies at the focus depth. In
+    the overhead chart, height collapses onto the plane.
+  </p>
+  <p>
+    <b>Starlight.</b> The bar, bulge, disk, four broken arms and dust are an artistic model. The bar
+    angle of 27° draws on
+    <a href="https://arxiv.org/abs/1504.01401" target="_blank" rel="noopener">Wegg et al. (2015)</a>. We
+    simulate light passing through dust. The colors, star points and brightness are illustrative. Only
+    named landmarks carry positions.
+  </p>
+  <p>
+    <b>Binary model.</b> Pale points sample where pairs of white dwarfs might live. We adapt the shapes
+    in
+    <a href="https://arxiv.org/pdf/1806.03306#page=3" target="_blank" rel="noopener"
+      >Korol, Rossi &amp; Barausse (2019), Eqs. 1–2</a
+    >. Each of 49,152 draws has a 75% chance of belonging to an exponential disk with a 2.5 kpc radial
+    scale, 19 kpc cutoff and sech² vertical profile of scale 0.30 kpc. Otherwise we sample a spherical
+    Gaussian bulge with a dispersion of 0.50 kpc per axis. We chose this split for teaching. The marks
+    have no individual sounds or fluxes. Number density alone cannot tell us gravitational-wave power or
+    what an instrument will detect.
+  </p>
+  <p>
+    <b>From galaxy to orbit.</b> We switch scales at each pair. We estimate the time light takes in
+    vacuum to cross the separation, a/c, and to travel to the Sun, D/c. We round the latter and its
+    quoted distance uncertainty to the nearest century. The circular separation a follows a³ = G(m₁ +
+    m₂)(P/2π)² using the central values below. On the map, the three named pairs connect to their
+    designed sound layers. The sound of the crowd comes from a separate statistical model. No orbit of a
+    detector or changing detector response is simulated here.
+  </p>
+  <p>
+    <b>Energy and distance.</b> For each named pair we estimate the total power carried away by
+    gravitational waves. At fixed masses and period, changing the adopted distance changes the mean
+    energy flux by the inverse square of that distance. The sound level stays fixed. These estimates use
+    a short, circular point-mass model.
+  </p>
+  <p class="formula">
+    L = (32/5) (c⁵/G) η² [G M (2π/P) / c³]<sup>10/3</sup> &nbsp; · &nbsp; F̄ = L / (4π D²)
+  </p>
+  <p>
+    Here M is total mass, η = m₁m₂/M², P is orbital period and D is distance. F̄ averages over a sphere.
+    The flux seen from a particular direction depends on inclination. We hold central masses fixed for
+    this comparison and omit error propagation, tides and evolution. These values do not predict
+    signal-to-noise, detector output or audio gain. See
+    <a href="https://doi.org/10.1103/PhysRev.131.435" target="_blank" rel="noopener"
+      >Peters &amp; Mathews (1963)</a
+    >,
+    <a href="https://arxiv.org/pdf/1510.07674#page=3" target="_blank" rel="noopener">IAU 2015 B3</a> and
+    <a
+      href="https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=45"
+      target="_blank"
+      rel="noopener"
+      >CODATA 2022</a
+    >.
+  </p>
+  <p>
+    <b>Power in the mix.</b> Choose Foreground spectrum in Layers. The annual mean curve describes a
+    simulated channel spectrum across frequency, with all directions combined. The cursor can mark the
+    three pairs’ predicted wave frequencies for comparison. Their sound layers use separate pitch
+    settings. Section 02 gives the curve and frequency mapping.
+  </p>
+  <p>
+    <a download="CSA-001-positions.json" href="./positions.json"
+      >Download positions, uncertainties, energy estimates and model settings (JSON)</a
+    >
+  </p>
+  <button id="atlasReturn" class="link">← Return to the galaxy</button>
+</details>
+
+  <details><summary>01 &nbsp; Three observed pairs</summary>
+   <p>Light from the stars lets astronomers estimate orbital periods and masses. We take central estimates from <a href="https://arxiv.org/pdf/2302.12719#page=5" target="_blank" rel="noopener">Kupfer et al., Table 1</a>. We neglect uncertainty, orbital decay and eccentricity. Two cycles of the dominant gravitational wave occur in each circular orbit, so <i>f</i> = 2 / <i>P</i>.</p>
+   <table><caption>Input period (s), masses (solar units) and predicted frequency (mHz)</caption><thead><tr><th>Pair</th><th>P</th><th>m₁ + m₂</th><th>f</th></tr></thead><tbody id="parameters"></tbody></table>
+   <p>In V0, each pair has its own sound, called a carrier. Its pitch setting is c = 168 [0.82 / (m₁ + m₂)]<sup>2.5</sup> Hz. V1 multiplies each of those carriers by 1 + 0.52 cos(2π · 48<i>f</i> · t + φ), where f is in Hz and t is playback time in seconds. The pulse periods are P/96. These rates, pitches, depths, phases and equal weights are design choices. They do not measure strain, distance or a detector’s motion.</p>
+   <p>Each carrier combines five bands with density proportional to exp[−½(ln(ν / (h c)) / σ)²] / ν from 55 to 2,000 Hz. For (h, σ, power share) we use (1, .045, .52), (2, .056, .14), (3, .070, .044), (4, .092, .016) and (1, .33, .28). Each band sums to its share before synthesis.</p>
+  </details>
+  <details id="foregroundNotes"><summary>02 &nbsp; A simulated foreground</summary><button class="link" id="spectrumReturn">Explore the spectrum ↗</button>
+   <p>Many overlapping signals form a foreground. We use the annual mean shape of a fit to the simulated Galactic binaries in Sangria. This population can include other kinds of binaries. The input is a statistical description of the crowd. It has no list of individual stars.</p>
+   <p>We use the simulated LISA channel auto-power fit in <a href="https://arxiv.org/pdf/2206.14813#page=7" target="_blank" rel="noopener">Digman &amp; Cornish, Eq. 9</a> and the cyclostationary row of <a href="https://arxiv.org/pdf/2206.14813#page=8" target="_blank" rel="noopener">Table 2</a>. We normalize the shape to unit integrated power. The result carries no absolute strain scale. The instrument channels A and E do not correspond to left and right ears.</p>
+   <p class="formula">S(f) ∝ f<sup>5/3</sup> exp[−(f/f₁)<sup>1.52</sup>] [1 + tanh((fₖ − f) / 0.00051)]</p>
+   <p>In Hz, f₁ = 10<sup>−2.71</sup> T<sup>−0.24</sup> and fₖ = 10<sup>−2.44</sup> T<sup>−0.21</sup>, with observation time T = 4 in years. Integrate over linear df from 0.4 to 6.0 mHz. Equal integrated power boundaries fall at 1.255655 and 1.863214 mHz. The annual factor stays at one. We add no instrument noise, time-dependent detector response or time-delay interferometry simulation.</p>
+   <p>M1 uses ν = 84153.6 f with both frequencies in Hz. M2 and M3 use x in mHz and ν in Hz. M2 uses ν = 30 × 40<sup>ln(x/0.4)/ln(15)</sup>. M3 uses s(x) = tanh((x − 1.65)/1.15), then ν = 55 × (1800/55)<sup>(s(x)−s(0.4))/(s(6)−s(0.4))</sup>.</p>
+   <p>For each audio bin we find the original frequency interval that maps to it. Its integrated power sets the squared magnitude. Synthetic phases cannot recover the original waveform, individual stars or higher-order correlations.</p>
+  </details>
+  <details><summary>03 &nbsp; Sound and mixing</summary>
+   <p>The short studies use 32,768 samples per second in mono. M1–M3 share the same Mulberry32 phase stream, seed 20261224 by positive bin index k. The first 16 seconds come from a 64-second transform using bins [k/64, (k+1)/64) Hz. M1 and M2 use the earlier 16-bit masters. V0 and V1 use 16-second carriers with seeds 20261325–27 and phases φ = 0.55, 2.65 and 4.75 radians for modulation.</p>
+   <p>H1 combines M3 and V1 in a 2 to 1 RMS amplitude ratio before fades. These are independent inputs. Muting a pair changes the mix only. No star is subtracted from the anonymous foreground. The four quantized layers sum exactly to the original H1 file.</p>
+   <p>The six sketches fade in for 0.40 seconds and out for 0.65. Each has one fixed gain for about −32 LUFS. Matching this number cannot predict how loud they will sound to you. Master volume and faders are linear gains. No compressor, limiter, stereo panning or automatic makeup gain is applied.</p>
+   <p>The first and last samples of the six studies are zero. The teaching tones use a separate fade at the end of playback. A separate 40 ms playback fade softens starts and resumes. We schedule each control change 10 ms ahead on the audio clock. Master volume ramps over 45 ms, individual layers over 65 ms, and manual stops over 35 ms.</p>
+  </details>
+  <details><summary>04 &nbsp; Two close tones</summary>
+   <p>The tour uses separate teaching signals, not the three named pairs. A has an orbital period of 1,000 seconds. B’s gravitational-wave frequency is 1 μHz higher. Each has unit amplitude and zero initial phase. Multiplying 2 and 2.001 mHz by 84,153.6 gives 168.3072 and 168.3913536 Hz. This factor maps four Julian years to 1,500 seconds. The tour plays only the first 16 seconds.</p>
+   <p>For equal amplitudes the envelope is 2 |cos(π Δν t)|. Maxima repeat every 1/Δν ≈ 11.883 seconds. The 24 kHz A1 and A2 examples use one fixed scale of 0.053119384 and the same additional playback gain of 0.55. Both end with a short fade. M3 starts a different statistical model. Listening cannot establish a gravitational-wave detection.</p>
+   <p>For the circular orbit convention, see <a href="https://arxiv.org/html/2405.20484v2#A1" target="_blank" rel="noopener">Tang et al. (2024), Appendix A</a>. The two examples have fixed frequencies, arbitrary unit amplitudes and no instrument response. We do not use that paper’s stellar population.</p>
+  </details>
+  <details><summary>05 &nbsp; Focus and continuous play</summary>
+   <p>F1 stops after 25 minutes of playback. F2 continues until you stop. Both synthesize fresh sound in your browser. This clock measures listening time. It does not represent four years of orbital evolution.</p>
+   <p>F1 and F2 use the average spectrum, M3 frequency map and three pulsing layers from the H1 design. Each pulsing layer combines five bands. The long version uses new synthetic noise with the same target power shapes. It never loops the 16-second file. Both modes keep your four fader settings, even when you switch from a fixed study.</p>
+   <p>Four finite impulse response filters shape independent pseudorandom streams at 8,192 Hz. Each filter has 2,049 taps, a Hann window and unit energy. We use 65,536-point spectral grids with centered bins. A windowed sinc interpolates to your output rate. The seeds are 20261924–27. Seeking reconstructs the neighboring samples and pulse phases.</p>
+   <p>Each pulse layer has nominal RMS weight 0.5 / √(3 × (1 + 0.52² / 2)). All four layers share a scale of 0.0215 before your mix. Long playback starts with a 0.40-second fade. F1 has a 0.65-second ending. It is intentionally a little lower in level than H1. Browser or device sleep may interrupt playback.</p>
+  </details>
+  <details><summary>06 &nbsp; Credits and sources</summary>
+   <p>Cosmic Sound Archive · Ruo-Yu Guan. The album cover was created with ChatGPT image generation. All signals were computed for this project. No external recordings are used.</p>
+   <p><a href="https://arxiv.org/abs/2302.12719" target="_blank" rel="noopener">T. Kupfer et al. (2024), LISA Galactic Binaries with Astrometry from Gaia DR3</a>, ApJ 963, 100. DOI 10.3847/1538-4357/ad2068. Three rows adapted as parameter inputs.</p>
+   <p><a href="https://arxiv.org/abs/2206.14813" target="_blank" rel="noopener">M. C. Digman &amp; N. J. Cornish (2022), LISA Gravitational Wave Sources in a Time-varying Galactic Stochastic Background</a>, ApJ 940, 10. DOI 10.3847/1538-4357/ac9139. Normalized and remapped fit. These two papers are available under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+   <p>The public description of Spacetime Ripples by Stéphane Pigeon, Valeriya Korol and collaborators inspired the use of separate parameters for pitch and pulse.</p>
+  </details>
+  <details><summary>07 &nbsp; Reproduce the signal</summary>
+   <p>Edition 1.0.0-rc.6 · Prototype sound studies. The parameter file lists the source values, formulas, units, seeds, processing order and file checksums. The filter file contains the center tap and one half of each symmetric filter, ordered from the center outward.</p>
+   <p>The computed frequencies use published central estimates. Their displayed digits describe the calculation, without a full uncertainty analysis. A fit to the first 16 seconds of the two teaching files gives 11.88303 seconds between beat maxima. Finite filters and the random realization introduce small differences from the target spectrum.</p>
+   <div class="downloads">
+    <a href="./audio/manifest.json" class="link" download>Parameters and SHA-256 checksums · JSON</a>
+    <a href="./kernels.json" class="link" download>Focus filters · JSON</a>
+   </div>
+  </details>
+ </article>
+</section>
+
+</main>
+<footer class="dock" aria-label="Audio player">
+ <div class="bar">
+  <div class="track"><button class="deskButton" id="minimize" aria-pressed="false" hidden>Desk view</button><span class="micro" id="status" role="status">Ready</span>
+   <label class="select"><select id="choice" aria-label="Choose a track"></select></label>
+  </div>
+  <div class="transport"><button id="player" class="round" data-play disabled aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+   <button id="stop" title="Stop (Esc)" aria-label="Stop and rewind"><svg aria-hidden="true"><use href="#i-stop"/></svg></button></div>
+  <div class="timeline"><span id="elapsed">00:00</span><input type="range" id="seek" aria-label="Playback position" min="0" max="16" step=".1" value="0"><span id="duration">00:16</span><span id="unlimited" hidden>Continuous · no timer</span></div>
+  <div class="level"><button id="quiet" aria-pressed="false" title="Mute" aria-label="Mute output"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+  <input type="range" id="volume" min="0" max="100" value="15" aria-label="Master volume"><span id="percent">15%</span></div>
+ </div>
+ <p id="notice" role="alert" hidden></p>
+</footer>
+</div>
+</body>
+</html>

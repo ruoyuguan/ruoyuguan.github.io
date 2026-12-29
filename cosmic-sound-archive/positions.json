@@ -1,0 +1,422 @@
+{
+  "schema": "CSA-001-Galaxy-Explorer/1",
+  "provenance": {
+    "adopted_inputs": "RC6. This independent map does not modify the included audio/manifest.json.",
+    "audio_manifest_sha256": "29d2bd3a93bdd2413b02cb966640fbf23378298222a718f5a10e554afea65762",
+    "landmarks": {
+      "authors": "T. Kupfer et al.",
+      "title": "LISA Galactic Binaries with Astrometry from Gaia DR3",
+      "publication": "The Astrophysical Journal 963, 100 (2024)",
+      "doi": "10.3847/1538-4357/ad2068",
+      "source": "https://arxiv.org/pdf/2302.12719#page=5",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "Table 1. Central estimates of orbital periods and masses, plus Galactic directions. Frequencies and sound parameters are derived here. No uncertainty propagation.",
+      "distances": "Table 2: parallax with an exponentially decreasing space density prior. Prior-dominated for J1539 and J2029. Distances used for visualization and mean flux estimates, not sound levels."
+    },
+    "stellar": {
+      "J1539": "Burdge et al. 2020, Table 4 spectroscopic column",
+      "J2029": "Burdge et al. 2020, Table 4 spectroscopic column",
+      "J0651": "Brown et al. 2011, p. 4, brightness and atmosphere model",
+      "scope": "Individual published estimates. No survey catalog or external imagery is included. See papers and Sleeve notes for methods, model systematics and credit."
+    },
+    "galaxy": "Our own sampling recipe. Korol et al. 2019, eqs. 1-2, spatial shapes only. Sun-center distance from Reid et al. 2019. The optical field is independent artwork.",
+    "foreground": {
+      "authors": "M. C. Digman and N. J. Cornish",
+      "title": "LISA Gravitational Wave Sources in a Time-varying Galactic Stochastic Background",
+      "publication": "The Astrophysical Journal 940, 10 (2022)",
+      "doi": "10.3847/1538-4357/ac9139",
+      "source": "https://arxiv.org/pdf/2206.14813#page=7",
+      "coefficients": "https://arxiv.org/pdf/2206.14813#page=8",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "Equation 9 and Table 2, cyclostationary row, fitted to simulated Sangria Galactic binaries. Retain the normalized annual mean shape, then integrate and remap."
+    },
+    "limits": "Known from electromagnetic observations. Reported positions refer to estimated distances and quoted offsets, not a detection in gravitational waves. Light travel times use vacuum c and Julian years, not a propagation or detector simulation."
+  },
+  "frame": "Translated Galactic Cartesian. From the Sun +x points to l=0, +y to l=90 deg, +z to the north Galactic pole. kpc.",
+  "sun": [
+    -8.15,
+    0,
+    0
+  ],
+  "center": [
+    0,
+    0,
+    0
+  ],
+  "parsecLy": 3.261563777167434,
+  "GM_km3_per_s2": 132712440000,
+  "constants_SI": {
+    "c": 299792458,
+    "G": 6.6743e-11,
+    "GM_sun": 132712440000000000000,
+    "pc": 30856775814913670
+  },
+  "flux": "Circular quadrupole, central values. Mean flux is luminosity / (4 pi d²), averaged over all directions. No uncertainties propagated into power. No detector or mixing weights. Peters & Mathews (1963) https://doi.org/10.1103/PhysRev.131.435",
+  "foreground": {
+    "band": {
+      "min": 0.4,
+      "max": 6,
+      "years": 4,
+      "alpha": 1.52,
+      "kneeWidth": 0.51
+    },
+    "units": "mHz, except for years and dimensionless alpha. Annual-mean simulated A/E auto-power shape normalized over df. M3 output in Hz. See audio/manifest.json. No spatial or individual assignments.",
+    "referenceRows": [
+      {
+        "mHz": 0.4,
+        "density": 0.1641401238525498,
+        "area": 0,
+        "Hz": 55
+      },
+      {
+        "mHz": 1.255655491023443,
+        "density": 0.5467528309271616,
+        "area": 0.33333333322341047,
+        "Hz": 135.9718572088898
+      },
+      {
+        "mHz": 1.65,
+        "density": 0.5500863869620547,
+        "area": 0.5533086180444586,
+        "Hz": 258.26073900731285
+      },
+      {
+        "mHz": 1.8632137066446046,
+        "density": 0.5087424467834097,
+        "area": 0.6666666614885592,
+        "Hz": 368.7960506969838
+      },
+      {
+        "mHz": 6,
+        "density": 4.6529032283662526e-9,
+        "area": 1,
+        "Hz": 1800
+      }
+    ]
+  },
+  "estimates": "Distances d in pc and quoted plus/minus size sigma in pc. Not a reconstructed posterior. Prior lengths in pc. l, b in degrees. Each row in order of Gaia DR3 with a prior, then an estimate from stellar light.",
+  "papers": [
+    "https://arxiv.org/pdf/2302.12719#page=8",
+    "https://arxiv.org/pdf/2009.02567#page=13",
+    "https://doi.org/10.1088/2041-8205/737/1/L23",
+    "https://arxiv.org/pdf/1806.03306#page=3",
+    "https://arxiv.org/abs/1910.03357"
+  ],
+  "fields": {
+    "xyz": "kpc at d",
+    "low": "kpc at d minus sigma",
+    "high": "kpc at d plus sigma",
+    "aKm": "km between centers for a short circular orbit",
+    "prior": "exponential length in pc",
+    "stellar": "pc, central value and quoted half-width",
+    "parallax": "pc, central value and quoted half-width including distance prior",
+    "masses_solar": "central values in nominal solar masses"
+  },
+  "list": [
+    [
+      {
+        "name": "J1539+5027",
+        "parallax": [
+          2469,
+          1253
+        ],
+        "stellar": [
+          2340,
+          140
+        ],
+        "prior": 795,
+        "reference": "Burdge et al. (2020)",
+        "source": "ZTF J1539",
+        "method": "parallax",
+        "l": 80.7746,
+        "b": 50.5819,
+        "d": 2469,
+        "sigma": 1253,
+        "xyz": [
+          -7.8986598646713295,
+          1.5474738466581042,
+          1.9073840280033107
+        ],
+        "low": [
+          -8.02621320187944,
+          0.7621418378032624,
+          0.9394001531194921
+        ],
+        "high": [
+          -7.771106527463219,
+          2.3328058555129463,
+          2.8753679028871297
+        ],
+        "aKm": 77984.5391791972,
+        "period_s": 414.7915404,
+        "masses_solar": [
+          0.61,
+          0.21
+        ],
+        "fGW_mHz": 4.821699107149872,
+        "luminosity_W": 7.604986836730879e+27,
+        "meanFlux_W_m2": 1.0426662889744418e-13,
+        "lightTravel": {
+          "between_centers_s": 0.2601284225075376,
+          "from_pair_years": 8052.8009658263945,
+          "quoted_distance_half_width_years": 4086.739412790795
+        }
+      },
+      {
+        "name": "J1539+5027",
+        "parallax": [
+          2469,
+          1253
+        ],
+        "stellar": [
+          2340,
+          140
+        ],
+        "prior": 795,
+        "reference": "Burdge et al. (2020)",
+        "source": "ZTF J1539",
+        "method": "stellar",
+        "l": 80.7746,
+        "b": 50.5819,
+        "d": 2340,
+        "sigma": 140,
+        "xyz": [
+          -7.911791852300896,
+          1.466621628667462,
+          1.8077272683384962
+        ],
+        "low": [
+          -7.926043621821354,
+          1.3788750354993236,
+          1.6995726454464497
+        ],
+        "high": [
+          -7.897540082780436,
+          1.554368221835601,
+          1.915881891230543
+        ],
+        "aKm": 77984.5391791972,
+        "period_s": 414.7915404,
+        "masses_solar": [
+          0.61,
+          0.21
+        ],
+        "fGW_mHz": 4.821699107149872,
+        "luminosity_W": 7.604986836730879e+27,
+        "meanFlux_W_m2": 1.160795718022304e-13,
+        "lightTravel": {
+          "between_centers_s": 0.2601284225075376,
+          "from_pair_years": 7632.059238571796,
+          "quoted_distance_half_width_years": 456.6189288034408
+        }
+      }
+    ],
+    [
+      {
+        "name": "J0651+2844",
+        "parallax": [
+          958,
+          370
+        ],
+        "stellar": [
+          1000,
+          100
+        ],
+        "prior": 400,
+        "reference": "Brown et al. (2011)",
+        "source": "SDSS J0651",
+        "method": "parallax",
+        "l": 186.9277,
+        "b": 12.6886,
+        "d": 958,
+        "sigma": 370,
+        "xyz": [
+          -9.077780571557883,
+          -0.11272892211021258,
+          0.21042671208665598
+        ],
+        "low": [
+          -8.719451958325715,
+          -0.06919061190063153,
+          0.12915543497594334
+        ],
+        "high": [
+          -9.436109184790048,
+          -0.15626723231979367,
+          0.2916979891973686
+        ],
+        "aKm": 113203.25423684141,
+        "period_s": 765.206543,
+        "masses_solar": [
+          0.247,
+          0.49
+        ],
+        "fGW_mHz": 2.6136734170606797,
+        "luminosity_W": 9.466466493845153e+26,
+        "meanFlux_W_m2": 8.620767440615649e-14,
+        "lightTravel": {
+          "between_centers_s": 0.3776054107299838,
+          "from_pair_years": 3124.578098526402,
+          "quoted_distance_half_width_years": 1206.7785975519507
+        }
+      },
+      {
+        "name": "J0651+2844",
+        "parallax": [
+          958,
+          370
+        ],
+        "stellar": [
+          1000,
+          100
+        ],
+        "prior": 400,
+        "reference": "Brown et al. (2011)",
+        "source": "SDSS J0651",
+        "method": "stellar",
+        "l": 186.9277,
+        "b": 12.6886,
+        "d": 1000,
+        "sigma": 100,
+        "xyz": [
+          -9.11845571143829,
+          -0.11767110867454342,
+          0.21965210029922336
+        ],
+        "low": [
+          -9.021610140294461,
+          -0.10590399780708908,
+          0.19768689026930103
+        ],
+        "high": [
+          -9.21530128258212,
+          -0.12943821954199777,
+          0.2416173103291457
+        ],
+        "aKm": 113203.25423684141,
+        "period_s": 765.206543,
+        "masses_solar": [
+          0.247,
+          0.49
+        ],
+        "fGW_mHz": 2.6136734170606797,
+        "luminosity_W": 9.466466493845153e+26,
+        "meanFlux_W_m2": 7.91183000936918e-14,
+        "lightTravel": {
+          "between_centers_s": 0.3776054107299838,
+          "from_pair_years": 3261.563777167434,
+          "quoted_distance_half_width_years": 326.1563777167434
+        }
+      }
+    ],
+    [
+      {
+        "name": "J2029+1534",
+        "parallax": [
+          1095,
+          644
+        ],
+        "stellar": [
+          2020,
+          150
+        ],
+        "prior": 400,
+        "reference": "Burdge et al. (2020)",
+        "source": "ZTF J2029",
+        "method": "parallax",
+        "l": 58.5836,
+        "b": -13.4655,
+        "d": 1095,
+        "sigma": 644,
+        "xyz": [
+          -7.594917325143583,
+          0.9087863649880218,
+          -0.25498150302738193
+        ],
+        "low": [
+          -7.921376907433567,
+          0.3743037905110483,
+          -0.10501977887246507
+        ],
+        "high": [
+          -7.268457742853599,
+          1.4432689394649956,
+          -0.4049432271822988
+        ],
+        "aKm": 148387.44151610255,
+        "period_s": 1252.056499,
+        "masses_solar": [
+          0.32,
+          0.3
+        ],
+        "fGW_mHz": 1.5973720048555093,
+        "luminosity_W": 1.2947243837895099e+26,
+        "meanFlux_W_m2": 9.02481139167401e-15,
+        "lightTravel": {
+          "between_centers_s": 0.49496722668087456,
+          "from_pair_years": 3571.4123359983405,
+          "quoted_distance_half_width_years": 2100.447072495828
+        }
+      },
+      {
+        "name": "J2029+1534",
+        "parallax": [
+          1095,
+          644
+        ],
+        "stellar": [
+          2020,
+          150
+        ],
+        "prior": 400,
+        "reference": "Burdge et al. (2020)",
+        "source": "ZTF J2029",
+        "method": "stellar",
+        "l": 58.5836,
+        "b": -13.4655,
+        "d": 2020,
+        "sigma": 150,
+        "xyz": [
+          -7.126011869214646,
+          1.676482609384296,
+          -0.47037683663498764
+        ],
+        "low": [
+          -7.202050591797717,
+          1.5519913265092247,
+          -0.4354478636175381
+        ],
+        "high": [
+          -7.049973146631576,
+          1.8009738922593674,
+          -0.5053058096524372
+        ],
+        "aKm": 148387.44151610255,
+        "period_s": 1252.056499,
+        "masses_solar": [
+          0.32,
+          0.3
+        ],
+        "fGW_mHz": 1.5973720048555093,
+        "luminosity_W": 1.2947243837895099e+26,
+        "meanFlux_W_m2": 2.6519396331001692e-15,
+        "lightTravel": {
+          "between_centers_s": 0.49496722668087456,
+          "from_pair_years": 6588.358829878217,
+          "quoted_distance_half_width_years": 489.23456657511514
+        }
+      }
+    ]
+  ],
+  "model": {
+    "seed": 193071,
+    "n": 49152,
+    "diskFraction": 0.75,
+    "length": 2.5,
+    "height": 0.3,
+    "trunc": 19,
+    "bulge": 0.5
+  },
+  "sampling": "Teaching distribution only. Parameters in kpc. First three components x y z, last flag bulge=1. Mulberry32, open interval. SHA-256 below for reference Node Float32 LE output.",
+  "sha256": "c473c5899144ca6c83a47e6d5bd145ed2fee28c48dee19f112093f31402826b3"
+}

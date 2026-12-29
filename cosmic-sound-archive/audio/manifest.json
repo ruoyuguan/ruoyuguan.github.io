@@ -1,0 +1,452 @@
+{
+  "release": "1.0.0-rc.6",
+  "album": "CSA 001 · The Milky Way",
+  "media": "Mono. Simulations and parameter sonification. All sound is computed for this project.",
+  "interpretation": "Only the published input rows and fit are adapted under the cited licenses. No detector recording, source catalog, instrument noise, time-dependent response or recovered source phases.",
+  "paths": "Relative to this manifest. M, V and H files retain the original PCM. A1 and A2 use 16-second extracts.",
+  "papers": [
+    {
+      "authors": "T. Kupfer et al.",
+      "title": "LISA Galactic Binaries with Astrometry from Gaia DR3",
+      "publication": "The Astrophysical Journal 963, 100 (2024)",
+      "doi": "10.3847/1538-4357/ad2068",
+      "source": "https://arxiv.org/pdf/2302.12719#page=5",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "Table 1. Central estimates of orbital periods and masses, plus Galactic directions. Frequencies and sound parameters are derived here. No uncertainty propagation."
+    },
+    {
+      "authors": "M. C. Digman and N. J. Cornish",
+      "title": "LISA Gravitational Wave Sources in a Time-varying Galactic Stochastic Background",
+      "publication": "The Astrophysical Journal 940, 10 (2022)",
+      "doi": "10.3847/1538-4357/ac9139",
+      "source": "https://arxiv.org/pdf/2206.14813#page=7",
+      "coefficients": "https://arxiv.org/pdf/2206.14813#page=8",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "Equation 9 and Table 2, cyclostationary row, fitted to simulated Sangria Galactic binaries. Retain the normalized annual mean shape, then integrate and remap."
+    },
+    {
+      "authors": "P. Tang et al.",
+      "publication": "Monthly Notices of the Royal Astronomical Society (2024)",
+      "doi": "10.1093/mnras/stae2154",
+      "source": "https://arxiv.org/html/2405.20484v2#A1",
+      "use": "Appendix A. Circular-orbit frequency convention only. No population or image reproduced."
+    }
+  ],
+  "stars": [
+    {
+      "source": "ZTF J1539",
+      "period_s": 414.7915404,
+      "masses_solar": [
+        0.61,
+        0.21
+      ],
+      "fGW_mHz": 4.821699107149872,
+      "center_Hz": 168,
+      "rate_Hz": 0.23144155714319387,
+      "pulse_period_s": 4.320745212499999,
+      "depth": 0.52,
+      "phase_rad": 0.55,
+      "carrier_seed": 20261325,
+      "l_deg": 80.7746,
+      "b_deg": 50.5819
+    },
+    {
+      "source": "SDSS J0651",
+      "period_s": 765.206543,
+      "masses_solar": [
+        0.247,
+        0.49
+      ],
+      "fGW_mHz": 2.6136734170606797,
+      "center_Hz": 219.36896844528843,
+      "rate_Hz": 0.12545632401891263,
+      "pulse_period_s": 7.970901489583333,
+      "depth": 0.52,
+      "phase_rad": 2.65,
+      "carrier_seed": 20261326,
+      "l_deg": 186.9277,
+      "b_deg": 12.6886
+    },
+    {
+      "source": "ZTF J2029",
+      "period_s": 1252.056499,
+      "masses_solar": [
+        0.32,
+        0.3
+      ],
+      "fGW_mHz": 1.5973720048555093,
+      "center_Hz": 337.95952336403275,
+      "rate_Hz": 0.07667385623306444,
+      "pulse_period_s": 13.042255197916667,
+      "depth": 0.52,
+      "phase_rad": 4.75,
+      "carrier_seed": 20261327,
+      "l_deg": 58.5836,
+      "b_deg": -13.4655
+    }
+  ],
+  "directions": "Galactic longitude l and latitude b from Table 1 in degrees. The orbit artwork uses normalized radii and a freely chosen viewing angle.",
+  "physical": {
+    "years": 4,
+    "annual_factor": 1,
+    "channel": "Annual mean of the A/E Galactic channel auto-power fit. Not a strain spectrum. No panning.",
+    "convention": "f in Hz. S proportional to f^(5/3) exp(-(f/f1)^alpha) [1 + tanh((fk-f)/f2)]. Frequency cuts divide the integral over df into thirds.",
+    "f1_Hz": 0.0013979949483191852,
+    "fk_Hz": 0.0027137347868446053,
+    "f2_Hz": 0.00051,
+    "alpha": 1.52,
+    "range_Hz": [
+      0.0004,
+      0.006
+    ],
+    "physical_cuts_mHz": [
+      1.255655491023443,
+      1.8632137066446046
+    ],
+    "quadrature": "Linear df. Cumulative trapezoid on 1048576 equal intervals normalized to one. Bin power is the difference of the interpolated cumulative power at inverse-mapped edges."
+  },
+  "maps": {
+    "M1": {
+      "limits_Hz": [
+        33.66144,
+        504.9216
+      ],
+      "p05_50_95_whole_s_Hz": [
+        51.981680453286046,
+        130.758860799744,
+        223.25297282238287
+      ],
+      "integral": 1
+    },
+    "M2": {
+      "limits_Hz": [
+        30,
+        1200
+      ],
+      "p05_50_95_whole_s_Hz": [
+        54.23045428432456,
+        190.52298324990642,
+        394.82885424926496
+      ],
+      "integral": 1
+    },
+    "M3": {
+      "limits_Hz": [
+        55,
+        1800
+      ],
+      "p05_50_95_whole_s_Hz": [
+        64.323157194297,
+        219.6473045479444,
+        1011.6831787390371
+      ],
+      "integral": 1
+    }
+  },
+  "formulas": {
+    "units": "f in Hz, x = 1000 f in mHz, output in Hz.",
+    "M1": "84153.6 f",
+    "M2": "30 * 40^(ln(x/0.4)/ln(15))",
+    "M3": "55 * (1800/55)^((s(x)-s(0.4))/(s(6)-s(0.4))) with s(x)=tanh((x-1.65)/1.15)",
+    "star": "GW frequency f=2/P. Designed center c=168 (0.82/(m1+m2))^2.5 Hz with solar masses. The illustration advances at 48 times orbital speed with initial angle phase_rad/2.",
+    "bands_h_sigma_power": [
+      [
+        1,
+        0.045,
+        0.52
+      ],
+      [
+        2,
+        0.056,
+        0.14
+      ],
+      [
+        3,
+        0.07,
+        0.044
+      ],
+      [
+        4,
+        0.092,
+        0.016
+      ],
+      [
+        1,
+        0.33,
+        0.28
+      ]
+    ],
+    "band_density": "exp(-0.5 (ln(nu/(h c))/sigma)^2)/nu over 55 to 2000 Hz. Normalize each discrete band separately to its specified power.",
+    "V0": "Three unmodulated carriers summed, divided by sqrt(3).",
+    "V1": "As V0 with each carrier multiplied by 1 + depth*cos(2 pi (48 f) t + phase_rad). Playback time t in seconds.",
+    "H1": "M3 normalized by its first 16 s RMS plus 0.5 V1/RMS(V1) on those 16 s, before fades. Each stem is independently quantized. H1.wav is their exact integer sum. Directions do not affect the mix."
+  },
+  "short_design": {
+    "fs_Hz": 32768,
+    "seconds": 16,
+    "bits": 16,
+    "channels": 1,
+    "noise": "Mulberry32. Phase 2 pi u_k / 2^32 at positive bin k, k begins at 1. Same stream for all M variants. No DC or Nyquist component.",
+    "phase_seed": 20261224,
+    "phase_uint32_le_sha256": "8e0e50730e1fd34e4d8e6a796e2c5a3d4e883c082327289706f0348c2f8781c6",
+    "transform": "M studies use N=2^21 and left bin edges k/64 Hz. V carriers use N=2^19, k/16 Hz. Complex magnitude sqrt(bin power), real inverse transform normalized to unit RMS before cropping.",
+    "legacy": "M1 and M2 input is the first 16 seconds of the earlier 64-second PCM. Round 32767 times 0.05 times the signal, decode by 32768. M3 retains floating point before the final gain.",
+    "original_checks": {
+      "M1": {
+        "original_sha256": "bd6cfc1a151a2e315cf79f03147dfa6ecb75073a87ce691a7ca041e036df3842",
+        "max_lsb_diff": 0,
+        "n_diff": 0,
+        "above_500": 3.0430843017839066e-8
+      },
+      "M2": {
+        "original_sha256": "5158dfc9248bb058742bec0ec62383642f178a84fc7e0c2c5190b254cef5914c",
+        "max_lsb_diff": 1,
+        "n_diff": 2,
+        "above_500": 0.005955761720730754
+      }
+    },
+    "target_LUFS": -32,
+    "fade_s": [
+      0.4,
+      0.65
+    ],
+    "calibration": "Apply squared sine and cosine fades with inclusive endpoints. Scale to 0.03 RMS and measure integrated LUFS (FFmpeg ebur128). One fixed gain per file. Multiply faded signal by the listed gain, round 32768 times the result to the nearest integer, ties to even.",
+    "tools": {
+      "python": "3.13.5",
+      "numpy": "2.1.3",
+      "scipy": "1.15.3",
+      "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers"
+    }
+  },
+  "samples": {
+    "M1": {
+      "rms": 0.030000009786860665,
+      "peak": 0.1153564453125,
+      "integrated_lufs": -32,
+      "true_peak_dbtp": -18.8,
+      "p05_50_95_Hz": [
+        52.5625,
+        128.5,
+        222.5
+      ],
+      "power_above_500_Hz": 1.1312669224667791e-7,
+      "max_1Hz_fraction": 0.011905807682212353,
+      "file": "M1.wav",
+      "gain": 0.6031295861274487,
+      "sha256": "9735f2596d3467f06287ed751b23987479bb5e27b3b0215b7d7749f89545613a"
+    },
+    "M2": {
+      "rms": 0.02898151017236562,
+      "peak": 0.121429443359375,
+      "integrated_lufs": -32,
+      "true_peak_dbtp": -18.3,
+      "p05_50_95_Hz": [
+        54.4375,
+        186.5,
+        394.375
+      ],
+      "power_above_500_Hz": 0.0058028207858223674,
+      "max_1Hz_fraction": 0.0063169137886059405,
+      "file": "M2.wav",
+      "gain": 0.587761052590557,
+      "sha256": "7adc991d0e3c4bb56b2404100ec8e522bc3f04da198b01fc0cffe6114f57e2ee"
+    },
+    "M3": {
+      "rms": 0.028321831154766677,
+      "peak": 0.148223876953125,
+      "integrated_lufs": -32,
+      "true_peak_dbtp": -16.6,
+      "p05_50_95_Hz": [
+        64.6875,
+        213.5625,
+        1006
+      ],
+      "power_above_500_Hz": 0.23705078054501047,
+      "max_1Hz_fraction": 0.009052296889392967,
+      "file": "M3.wav",
+      "gain": 0.028574462349390158,
+      "sha256": "792c0709e4ea5f3faf134d0fb196716d300f1908e689937e2f6949e3f9147988"
+    },
+    "V0": {
+      "rms": 0.027360303368525237,
+      "peak": 0.12091064453125,
+      "integrated_lufs": -32,
+      "true_peak_dbtp": -18.3,
+      "p05_50_95_Hz": [
+        151.5,
+        245.4375,
+        688.6875
+      ],
+      "power_above_500_Hz": 0.11194480745000306,
+      "max_1Hz_fraction": 0.01235071148701117,
+      "file": "V0.wav",
+      "gain": 0.027973659278301345,
+      "sha256": "e86e6b3d418a15ec4310b44902fec3e7187f37cb7700b0454cba7e77500ecab1"
+    },
+    "V1": {
+      "rms": 0.027360330266158334,
+      "peak": 0.131622314453125,
+      "integrated_lufs": -32,
+      "true_peak_dbtp": -17.6,
+      "p05_50_95_Hz": [
+        153.25,
+        257.875,
+        693.75
+      ],
+      "power_above_500_Hz": 0.1174654299208646,
+      "max_1Hz_fraction": 0.013299752067068134,
+      "file": "V1.wav",
+      "gain": 0.026064724779334403,
+      "sha256": "1e56ac3bcc540200c7f9bc038278ef61a450d3815bc349b8ffc3e121967c74f3"
+    },
+    "H1": {
+      "rms": 0.027997589794075094,
+      "peak": 0.13623046875,
+      "integrated_lufs": -32,
+      "true_peak_dbtp": -17.3,
+      "p05_50_95_Hz": [
+        66.75,
+        226.8125,
+        971.0625
+      ],
+      "power_above_500_Hz": 0.21439726520317282,
+      "max_1Hz_fraction": 0.007308042939415848,
+      "file": "H1.wav",
+      "gain": 0.025594731935504017,
+      "sha256": "777ebbe55eff5f4a35e44c874262c37c4e11bc12d33d969eec5848170296fdce"
+    }
+  },
+  "stem_sha256": {
+    "J0651.wav": "27cb16510e0d141cb539d5838e3d9fff9756b60638212f58671f346b4c6781d8",
+    "J1539.wav": "e75b68e0cb6ed6c99580c97863e1b1a91ffdcf8db9cc8820437cdf3223e72845",
+    "J2029.wav": "dc296a3e69611767d07bc3a020a864fcbf45cf8921338f301a60ae4a379de40f",
+    "sky.wav": "3fe69610875f133956256bf81ceb331b5054ca201487f45dd8b9ed8e57c07720"
+  },
+  "teaching": {
+    "model": "LAB-02.1",
+    "A": {
+      "id": "CSA-A",
+      "orbitalPeriodSeconds": 1000,
+      "amplitude": 1,
+      "initialPhaseRadians": 0
+    },
+    "B": {
+      "id": "CSA-B",
+      "gwFrequencyOffsetMicroHz": 1,
+      "amplitude": 1,
+      "initialPhaseRadians": 0
+    },
+    "timeMapping": {
+      "julianYears": 4,
+      "secondsPerJulianYear": 31557600,
+      "compressedDurationSeconds": 1500
+    },
+    "scale": 84153.6,
+    "gw_Hz": [
+      0.002,
+      0.002001
+    ],
+    "tone_Hz": [
+      168.30720000000002,
+      168.39135360000003
+    ],
+    "delta_Hz": 0.0841536,
+    "beat_s": 11.883032930260857,
+    "files": [
+      {
+        "id": "A1",
+        "file": "A1.wav",
+        "sha256": "b23019dc913c55148aa21d6f0fa5691e49333412d55b7e45a82669478b0c4ba2",
+        "frames": 384000,
+        "rate_Hz": 24000,
+        "original_sha256": "c6db8d6cc9ea21c02dabd24b8d8f9a89790aa77cc3386fc3781e604e6890eec8",
+        "extraction": "First 16 seconds. Original PCM samples with a shorter header length. Playback fades are applied in the browser.",
+        "contents": [
+          "CSA-A"
+        ],
+        "gain": 0.05311938395694672,
+        "source_duration_s": 60,
+        "played_range_s": [
+          0,
+          16
+        ],
+        "additional_playback_gain": 0.55,
+        "linear_exit_s": 0.4
+      },
+      {
+        "id": "A2",
+        "file": "A2.wav",
+        "sha256": "0fd1280ec31ca3f0c1a513861e51d71cfee5c961f085b500d7576dc120e8662f",
+        "frames": 384000,
+        "rate_Hz": 24000,
+        "original_sha256": "6be6257e0f940d91c4e62ae79cbcd4cf3b609b9ab4ed3a2b112a70391ea7ab5b",
+        "extraction": "First 16 seconds. Original PCM samples with a shorter header length. Playback fades are applied in the browser.",
+        "contents": [
+          "CSA-A",
+          "CSA-B"
+        ],
+        "gain": 0.05311938395694672,
+        "source_duration_s": 60,
+        "played_range_s": [
+          0,
+          16
+        ],
+        "additional_playback_gain": 0.55,
+        "linear_exit_s": 0.4
+      }
+    ],
+    "law": "Unit sine waves, common time compression. A2 relative envelope abs(cos(pi delta_Hz t)).",
+    "quantization": "round(x × 32768) for x < 0; round(x × 32767) for x ≥ 0"
+  },
+  "continuous": {
+    "modes": {
+      "F1": {
+        "seconds": 1500,
+        "linear_exit_s": 0.65
+      },
+      "F2": {
+        "end": "manual"
+      }
+    },
+    "spectrum": "M3 and V1 target shapes with fresh noise, not a repeat of H1. Elapsed listening time has no unique astronomical counterpart.",
+    "order": [
+      "Galactic foreground",
+      "ZTF J1539",
+      "SDSS J0651",
+      "ZTF J2029"
+    ],
+    "noise_seeds": [
+      20261924,
+      20261925,
+      20261926,
+      20261927
+    ],
+    "noise": "For source index k, unsigned Mulberry32 output at state seed + k*0x6d2b79f5 modulo 2^32. Map ((u+0.5)/2^32 - 0.5)*sqrt(12). Raw sequence repeats after 2^32 source samples. Pulse phases keep advancing.",
+    "source_rate_Hz": 8192,
+    "grid_size": 65536,
+    "filter_taps": 2049,
+    "interpolation_taps": 24,
+    "phase_intervals": 1024,
+    "method": "Centered frequency bins, zero-phase inverse transform of the square root of power, central Hann-windowed taps, unit energy. For k, use h[0] at k and h[j] at both k-j and k+j. Modulate the three stellar layers as in V1. Blackman-windowed sinc interpolation.",
+    "kernel_file": "../kernels.json",
+    "kernel_sha256": "cefe7970445af98586068c5a8f5166ba08827b42b36aa4fd9943197d66f39d7d",
+    "algorithm": "../stream.mjs",
+    "timing": "A native 16,384-frame counter at the output rate feeds only the worklet control input. It verifies each sample index. The four signal outputs are synthesized continuously. No counter samples are mixed into the sound.",
+    "gains_before_user": "0.0215 for all layers. Each pulse layer has an extra factor of 0.5/sqrt(3*(1+0.52^2/2)).",
+    "linear_start_s": 0.4
+  },
+  "playback": {
+    "master_default": 0.15,
+    "controls": "Linear amplitude gains. Mute overrides solo. No automatic compensation. No playback on load.",
+    "control_lead_s": 0.01,
+    "master_change_s": 0.045,
+    "fader_change_s": 0.065,
+    "resume_s": 0.04,
+    "stop_s": 0.035,
+    "schemas": [
+      "csa1",
+      "csa2"
+    ],
+    "position_unit": "ms"
+  }
+}
