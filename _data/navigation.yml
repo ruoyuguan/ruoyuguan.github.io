@@ -17,6 +17,9 @@ main:
   - title: "CV"
     url: /cv/
 
+  - title: "Lab"
+    url: /lab/
+
   - title: "Blog"
     url: /year-archive/
 

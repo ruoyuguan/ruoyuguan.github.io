@@ -10,7 +10,7 @@ const photoSources = await Promise.all(photoNames.map(name => readFile('_portfol
 const expectedPhotos = photoSources.filter(source => /^published: true\s*$/m.test(source.split(/^---\s*$/m)[1])).length;
 const photographyHidden = /^published: false\s*$/m.test((await readFile('_pages/portfolio.html', 'utf8')).split(/^---\s*$/m)[1]);
 const presentationMapHidden = /^published: false\s*$/m.test((await readFile('_pages/talkmap.html', 'utf8')).split(/^---\s*$/m)[1]);
-const pagePaths = ['/', '/publications/', '/cv/', '/talks/', '/research/', '/year-archive/', '/beyond-academia/'];
+const pagePaths = ['/', '/publications/', '/cv/', '/lab/', '/talks/', '/research/', '/year-archive/', '/beyond-academia/'];
 if (!photographyHidden) pagePaths.push('/portfolio/');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -54,6 +54,31 @@ try {
         assert.ok(metrics.images, `${path}: broken image`);
         assert.ok(metrics.colors.every(color => color.valid), `${path}: resolved theme colors ${JSON.stringify(metrics.colors)}`);
         if (photographyHidden) assert.equal(await page.locator('a[href="/portfolio/"]').count(), 0, `${path}: removed photography link`);
+        assert.equal(await page.locator('#site-nav a[href="/lab/"]').count(), 1, path);
+        if (path === '/lab/') {
+          assert.equal(await page.locator('#site-nav a[aria-current="page"]').getAttribute('href'), path);
+          const navigationTitles = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));
+          assert.ok(navigationTitles.indexOf('Lab') === navigationTitles.indexOf('CV') + 1, 'Lab follows CV');
+          assert.ok(navigationTitles.indexOf('Blog') === navigationTitles.indexOf('Lab') + 1, 'Blog follows Lab');
+          const project = page.locator('.lab-project');
+          assert.equal(await project.count(), 1, 'One published project');
+          assert.equal(await project.locator('h2').textContent(), 'Cosmic Sound Archive');
+          assert.equal(await project.locator('.lab-project__tagline').textContent(), 'What does the Universe sound like?');
+          assert.equal(await project.locator('.lab-project__description').textContent(), 'An interactive collection of cosmic soundscapes inspired by astronomical observations and physical simulations. Listen, explore, and create your own sonic universe.');
+          assert.equal(await project.locator('.lab-status').count(), 0);
+          const entry = project.getByRole('link', { name: 'Cosmic Sound Archive Explore the project', exact: true });
+          assert.equal(await entry.getAttribute('href'), '/cosmic-sound-archive/');
+          assert.equal(await entry.locator('img').getAttribute('src'), '/cosmic-sound-archive/cover.webp');
+          const cover = await entry.locator('img').evaluate(image => ({
+            width: image.naturalWidth, height: image.naturalHeight, square: image.clientHeight === image.clientWidth,
+            fit: getComputedStyle(image).objectFit
+          }));
+          assert.deepEqual(cover, { width: 1254, height: 1254, square: true, fit: 'contain' }, 'Complete square album cover');
+          const resources = await page.evaluate(() => performance.getEntriesByType('resource')
+            .map(r => new URL(r.name).pathname).filter(p => p.startsWith('/cosmic-sound-archive/')));
+          assert.deepEqual(resources, ['/cosmic-sound-archive/cover.webp'], 'Lab loads only the cover');
+          assert.equal(await page.locator('#lab-time, #lab-controls, .lab-clocks, .lab-sources, .physics-lab details, audio, script[src*="lab-clock"]').count(), 0, 'Retired timeline and media features are absent');
+        }
         if (path === '/portfolio/') {
           assert.equal(await page.locator('.photography-card').count(), expectedPhotos);
           await page.locator('.photography-card').last().scrollIntoViewIfNeeded();
@@ -195,6 +220,14 @@ try {
     assert.ok(await noScriptPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no-JavaScript contact layout`);
     await noScriptPage.screenshot({ path: `${output}/contacts-${width}-no-js.png` });
   }
+  await noScriptPage.goto(site + '/lab/', { waitUntil: 'networkidle' });
+  assert.equal(await noScriptPage.locator('.lab-project').count(), 1);
+  assert.ok(await noScriptPage.locator('.lab-project h2').isVisible());
+  assert.ok(await noScriptPage.locator('.lab-project__description').isVisible());
+  assert.ok(await noScriptPage.locator('.lab-project a[href="/cosmic-sound-archive/"] img')
+    .evaluate(image => image.complete && image.naturalWidth === 1254));
+  assert.equal(await noScriptPage.locator('.lab-status, #lab-time, audio').count(), 0);
+  assert.ok(await noScriptPage.locator('#site-nav a[href="/lab/"]').isVisible());
   for (const path of ['/posts/2025/07/formless-freedom/', '/posts/2026/05/scientific-textbook-proofreading-skill-pre-release/']) {
     await noScriptPage.setViewportSize({ width: 390, height: 844 });
     await noScriptPage.goto(site + path, { waitUntil: 'networkidle' });

@@ -1,0 +1,33 @@
+/* Only /lab/ loads this file. Use the site's own light and dark themes. */
+.physics-lab { max-width: 54rem; }
+.lab-project { margin-top: 1.65rem; padding-block: 1.35rem; border-block: 1px solid var(--global-border-color); }
+.lab-project__body {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  gap: 1.65rem;
+  align-items: center;
+}
+a.lab-project__body, a.lab-project__body:is(:visited, :hover, :focus) { color: inherit; text-decoration: none; }
+a.lab-project__body:hover h2, a.lab-project__body:focus-visible h2 { color: var(--global-link-color-hover); text-decoration: underline; }
+a.lab-project__body:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 5px; }
+.lab-project__cover {
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--global-border-color);
+  border-radius: 2px;
+  background: #080706;
+}
+.lab-project__cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.lab-project__content h2 { margin: 0 0 .45rem; font-size: 1.35rem; line-height: 1.3; }
+.lab-project__tagline { margin: 0 0 .85rem; color: var(--global-link-color); font-size: 1.02em; line-height: 1.45; }
+.lab-project__description { margin: 0 0 .85rem; font-size: .9em; line-height: 1.65; max-width: 58ch; text-wrap: pretty; }
+.lab-status { margin: 0; color: var(--global-text-color-light); font-size: .8em; font-style: italic; }
+.lab-project__cta { color: var(--global-link-color); font-size: .9em; font-weight: 600; }
+.lab-project__cta::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: .45em; border: solid currentColor; border-width: 0 .11em .11em 0; transform: translateY(-.09em) rotate(-45deg); }
+@media (max-width: 38rem) {
+  .lab-project { margin-top: .85rem; padding-block: .9rem; }
+  .lab-project__body { grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 25rem; margin-inline: auto; }
+  .lab-project__content h2 { font-size: 1.25rem; }
+  .lab-project__description, .lab-project__cta { font-size: 1em; }
+}

@@ -1,0 +1,37 @@
+---
+layout: archive
+title: "Interactive Physics Lab"
+permalink: /lab/
+description: "A catalog of independent interactive science projects, including the Cosmic Sound Archive."
+author_profile: true
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/lab.css' | relative_url }}">
+
+<section class="physics-lab" aria-label="Independent interactive science projects">
+  <div class="lab-projects">
+    {% for project in site.data.lab %}
+      <article class="lab-project">
+        {% if project.url %}
+          <a class="lab-project__body" href="{{ project.url | relative_url | escape }}" aria-labelledby="lab-title-{{ forloop.index }} lab-action-{{ forloop.index }}">
+        {% else %}
+          <div class="lab-project__body">
+        {% endif %}
+          <div class="lab-project__cover">
+            <img src="{{ project.cover | relative_url | escape }}" alt="{{ project.cover_alt | default: project.title | escape }}" width="1254" height="1254" decoding="async">
+          </div>
+          <div class="lab-project__content">
+            <h2 id="lab-title-{{ forloop.index }}">{{ project.title | escape }}</h2>
+            {% if project.tagline %}<p class="lab-project__tagline">{{ project.tagline | escape }}</p>{% endif %}
+            <p class="lab-project__description">{{ project.description | escape }}</p>
+            {% if project.url %}
+              <span class="lab-project__cta" id="lab-action-{{ forloop.index }}">Explore the project</span>
+            {% else %}
+              <p class="lab-status">In development</p>
+            {% endif %}
+          </div>
+        {% if project.url %}</a>{% else %}</div>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
