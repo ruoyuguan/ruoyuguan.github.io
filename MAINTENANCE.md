@@ -15,6 +15,12 @@
 | 摄影原图 | [images/portfolio/](images/portfolio/) |
 | 导航与身份资料 | [_data/navigation.yml](_data/navigation.yml)、[_config.yml](_config.yml) |
 
+## Lab 与唱片
+
+[_data/lab.yml](_data/lab.yml) 配置入口和封面。[_pages/lab.html](_pages/lab.html) 使用站点自身主题。唱片目录 [cosmic-sound-archive/](cosmic-sound-archive/) 只放已审查的运行文件。发布前核对 WebP、模块、数据和音频，禁止加入无损母版、私人路径、开发记录或盲听材料。页面默认静音。
+
+[scripts/album.sha256](scripts/album.sha256) 记录审核通过的公开文件及 SHA-256。只有正式替换唱片时才更新此清单。使用经过独立复核的发布清单，路径相对于唱片目录。检查会同时核对源码和发布产物，新增文件也需要复核。
+
 ## Photography
 
 摄影栏目自 2026-09-08 起暂时下线：导航入口已移除，列表页设置为 `published: false` / `sitemap: false`，整个 `_portfolio` 集合及摄影图片目录均排除在生产构建之外。旧摄影页面和图片地址不再由网站提供。
@@ -82,11 +88,17 @@ Presentation Map 目前暂时停用：`_config.yml` 中 `talkmap_link: false`，
 
 文章设置 `toc: true` 时，构建会在正文前生成二、三级标题目录，保留标题现有锚点；关闭 JavaScript 也可使用。标题应使用 Markdown 的 `##` / `###` 或带 `id` 的 HTML 标题。
 
-网页 CV 由 `_pages/cv.md` 维护。更新后同时维护 `last_updated`，保留八个正文模块的顺序：Research Interests、Education、Research Positions、Publications、Research Experience、Conference Presentations、Academic Memberships、Skills。页面 Header 独立生成。论文按时间倒序列出，本人姓名加粗；已接收条目明确写出 `accepted for publication`，不填未知卷页。公共屏幕与打印样式位于 `_sass/layout/_academic.scss`，不要在 Markdown 中添加独立样式块。
+网页 CV 由 `_pages/cv.md` 维护。更新后同时维护 `last_updated`，保留八个正文模块的顺序：Research Interests、Education、Research Positions、Publications、Research Experience、Conference Presentations、Academic Memberships、Skills。页面 Header 独立生成。论文按时间倒序列出，本人姓名加粗；已接收条目明确写出 `accepted for publication`，不填未知卷页。公共屏幕与打印样式位于 [_includes/styles/academic.css](_includes/styles/academic.css)，不要在 Markdown 中添加独立样式块。
 
 公开 PDF 使用独立排版的 `files/ruoyuguan-cv.pdf`，更新时直接替换该文件，不再从网页导出。`_pages/cv.md` 的 `cv_pdf_url` 和首页下载链接均指向此文件；更改文件名时必须同步更新这两处。`scripts/export_cv.mjs` 仅用于可选的网页打印预览，应输出到 `output/cv/web-preview.pdf`，不要覆盖公开 PDF。
 
 替换后运行 `pdfinfo files/ruoyuguan-cv.pdf`，并实际打开下载链接。确认 PDF 页数符合预期、文字和链接可读、没有字体缺失或内容截断，且教育、论文、报告、会员身份和技能等事实与网页一致。
+
+## 主题维护
+
+主样式入口 [assets/css/main.css](assets/css/main.css) 由 Jekyll 依次组合原生 CSS。修改 [_includes/styles/](./_includes/styles/) 中的主题、图标、图片弹窗或学术样式。保留图标许可与版权行。除图标文件外，构建会移除换行，按完整规则分行，避免仅用换行分隔选择器或属性值。Lab 使用单独的 [lab.css](assets/css/lab.css)，唱片有自己的样式。
+
+原始 Academic Pages 主题与旧编译入口保存在 [_sass/](_sass/) 供查阅。原生样式取自 3989bfe 的正式构建，已逐字节核对。当前发布不再运行旧的 Ruby Sass，也不需要安装整套 GitHub Pages 插件。
 
 ## 本地构建与检查
 
@@ -94,12 +106,13 @@ Presentation Map 目前暂时停用：`_config.yml` 中 `talkmap_link: false`，
 
 ```sh
 bundle install
-npm ci
+npm ci --ignore-scripts
+npm audit
 npm run build:js
 python3 talkmap.py --check
 node scripts/test_analytics_consent.mjs
 python3 -B scripts/test_legacy_archives.py
-JEKYLL_ENV=production bundle exec jekyll build
+JEKYLL_ENV=production bundle exec jekyll build --safe --trace
 python3 scripts/validate_site.py _site
 bundle exec jekyll serve --host 127.0.0.1
 ```
@@ -129,7 +142,7 @@ node scripts/check_browser.mjs http://127.0.0.1:4000
 
 ## 发布与隐私
 
-向 `master` 推送后由现有 GitHub Pages 设置发布。提交前运行上述生产检查；不要以 `--unpublished` 或草稿预览配置发布。
+在 Settings → Pages 中保留 GitHub Actions 发布源。[站点工作流](.github/workflows/pages.yml) 先校验脚本、隐私行为、历史工具、地图、链接和唱片文件。只有 master 当前提交通过检查后，独立的发布任务才会通过 GitHub Pages API 部署同一份产物。拉取请求和其他分支只验证。若发布失败，先查看 Actions 中的失败步骤。需要重发时，在 master 上重新运行完整工作流。提交前运行上述生产检查；不要以 `--unpublished` 或草稿预览配置发布。
 
 页脚 Privacy 链接提供可选 GA4 分析开关，默认关闭。主题和分析选择保存在访客自己的浏览器中。Google Search Console 验证文件 `google0e0d4fbd93fdf402.html` 保留，不要删除。
 

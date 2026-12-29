@@ -10,6 +10,7 @@ External URLs are intentionally not fetched. Run after a clean production build:
 
 import argparse
 from collections import defaultdict
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -199,12 +200,43 @@ def main():
         "talkmap_out.ipynb", "talkmap/leaflet_dist", "images/portfolio",
         "photography-drafts", "MAINTENANCE.md", "AGENTS.md",
         "package.json", "package-lock.json", "Gemfile", "Gemfile.lock",
+        ".github", ".git", ".bundle", "_sass", "_includes", "local",
+        "node_modules", "vendor", "output", "_site-preview", ".jekyll-cache",
+        "images/lab/cosmic-sound-archive.svg", "files/IMG_0042.JPG",
     )
     if photography_hidden:
         forbidden += ("portfolio", "images/photography")
     for relative in forbidden:
         if (root / relative).exists():
             errors.append(f"production build contains maintenance/draft asset: {relative}")
+
+    # Static imports from the separately reviewed album must survive the site
+    # build unchanged, including modules and data loaded after the first click.
+    record = "cosmic-sound-archive"
+    assets = source / record
+    published = root / record
+    if not (assets / "index.html").is_file() or not (assets / "cover.webp").is_file():
+        errors.append("missing record entry or album cover")
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            errors.append(f"symbolic link in Pages artifact: {path.relative_to(root)}")
+
+    # Check both trees against the reviewed release. A newly added private
+    # master must fail even when the build copied it without modification.
+    expected = {}
+    for line in (source / "scripts/album.sha256").read_text(encoding="utf-8").splitlines():
+        digest, name = line.split("  ", 1)
+        if name in expected or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            errors.append(f"invalid record manifest entry: {name}")
+        expected[name] = digest
+    for folder, label in ((assets, "source"), (published, "build")):
+        paths = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file()}
+        for name in sorted(paths.keys() ^ expected.keys()):
+            errors.append(f"record asset set mismatch in {label}: {name}")
+        for name in sorted(paths.keys() & expected.keys()):
+            path = paths[name]
+            if path.is_symlink() or sha256(path.read_bytes()).hexdigest() != expected[name]:
+                errors.append(f"record checksum mismatch in {label}: {name}")
 
     draft_routes = []
     for path in sorted((source / "_portfolio").glob("*")):

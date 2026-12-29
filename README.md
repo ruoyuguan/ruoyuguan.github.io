@@ -19,6 +19,9 @@ Built with [Jekyll](https://jekyllrb.com/) using the [Academic Pages](https://gi
 | `_portfolio/` | Photography archive (temporarily offline; local preview retained) |
 | `files/` | Downloadable files (PDFs, BibTeX) — served at `/files/` |
 | `images/` | Images |
+| [_pages/lab.html](_pages/lab.html), [_data/lab.yml](_data/lab.yml) | Lab and project links |
+| [cosmic-sound-archive/](cosmic-sound-archive/) | Static files for The Milky Way |
+| [_includes/styles/](_includes/styles/) | Native styles assembled into the existing theme stylesheet |
 | `_data/navigation.yml` | Header navigation links |
 | `_config.yml` | Site-wide settings (author, analytics, SEO) |
 
@@ -31,7 +34,7 @@ Built with [Jekyll](https://jekyllrb.com/) using the [Academic Pages](https://gi
 
 ## Deployment
 
-Push to `master`; GitHub Pages rebuilds the site automatically (usually within 1–2 minutes).
+[GitHub Actions](.github/workflows/pages.yml) validates pushes and pull requests. Only the latest verified commit on the master branch can publish to GitHub Pages. The deployment uses the artifact that passed validation. Keep the publishing source set to GitHub Actions.
 
 ## Analytics & search
 

@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+---
+{% comment %}
+The cascade and Font Awesome license headers match the original Academic Pages build.
+Edit the native CSS in _includes/styles. Keep tokens intact on each line.
+{% endcomment -%}
+{% capture theme %}{% include styles/theme.css %}{% endcapture -%}
+{% capture icons %}{% include styles/icons.min.css %}{% endcapture -%}
+{% capture controls %}{% include styles/lightbox.css %}{% include styles/academic.css %}{% endcapture -%}
+{{ theme | strip_newlines }}{{ icons | strip }}{{ controls | strip_newlines }}

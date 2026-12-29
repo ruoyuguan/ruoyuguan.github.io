@@ -1,0 +1,125 @@
+name: Academic site and Pages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  validate:
+    name: Build and verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      JEKYLL_ENV: production
+      BUNDLE_FROZEN: 'true'
+    outputs:
+      artifact: ${{ steps.pages.outputs.artifact_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: master
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Verify the locked JavaScript build
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
+          npm run build:js
+          git diff --exit-code -- assets/js/main.min.js package-lock.json
+
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Check privacy behavior, archived tools and presentation data
+        run: |
+          node scripts/test_analytics_consent.mjs
+          python3 -B scripts/test_legacy_archives.py
+          python3 -B talkmap.py --check
+
+      - name: Validate production pages, metadata and the complete album
+        run: |
+          bundle exec jekyll build --safe --trace
+          python3 -B scripts/validate_site.py _site
+          git diff --exit-code -- Gemfile.lock
+
+      - name: Package only the verified site
+        id: pages
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    name: Publish verified artifact
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://ruoyuguan.github.io/
+    steps:
+      # No checkout or project code in the privileged job. Use the Pages API
+      # and the exact artifact ID returned by the successful build above.
+      - name: Deploy and wait for GitHub Pages
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ARTIFACT_ID: ${{ needs.validate.outputs.artifact }}
+        with:
+          script: |
+            const repos = github.rest.repos
+            const artifact = Number(process.env.ARTIFACT_ID)
+            if (!Number.isSafeInteger(artifact) || artifact <= 0) {
+              throw new Error('Missing Pages artifact ID')
+            }
+            const {data: tip} = await repos.getBranch({...context.repo, branch: 'master'})
+            if (tip.commit.sha !== context.sha) {
+              core.info('A newer commit is on master. Skipping the older release.')
+              return
+            }
+            const {data} = await repos.createPagesDeployment({
+              ...context.repo, artifact_id: artifact, pages_build_version: context.sha,
+              oidc_token: await core.getIDToken()
+            })
+            const target = {...context.repo, pages_deployment_id: data.id}
+            core.info('Pages deployment ' + data.id + ' for ' + context.sha)
+            const deadline = Date.now() + 600000
+            while (Date.now() < deadline) {
+              await new Promise(resolve => setTimeout(resolve, 5000))
+              let status
+              try {
+                status = (await repos.getPagesDeployment(target)).data.status
+              } catch (err) {
+                if (err.status === 404 || err.status >= 500) continue
+                throw err
+              }
+              core.info('Pages status: ' + status)
+              if (status === 'succeed') return
+              if (['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'].includes(status)) {
+                throw new Error('Pages deployment ended with ' + status)
+              }
+            }
+            await repos.cancelPagesDeployment(target)
+            throw new Error('Pages deployment timed out')
