@@ -21,6 +21,8 @@ import xml.etree.ElementTree as ET
 
 
 PROJECT = Path(__file__).resolve().parents[1]
+# This exact homepage is served by a separate GitHub Pages project on our host.
+FIELD_GUIDE = "https://ruoyuguan.github.io/photography-field-guide/"
 PLACEHOLDERS = re.compile(
     r"Portfolio item number \d|This is an item in your portfolio|"
     r"Short description of portfolio item|London School of Testing|"
@@ -34,6 +36,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.references = []
+        self.field_guide_links = 0
         self.metadata = defaultdict(list)
         self.json_ld = []
         self.problems = []
@@ -65,6 +68,9 @@ class Page(HTMLParser):
             self.ids.add(attrs["name"])
         for name in ("href", "src", "poster"):
             if attrs.get(name):
+                if tag == "a" and name == "href" and attrs[name] == FIELD_GUIDE:
+                    self.field_guide_links += 1
+                    continue
                 self.references.append((attrs[name], self.getpos()[0]))
         # Local raster srcsets contain comma-separated URL/descriptor pairs.
         # Embedded data URLs are outside this site's asset convention.
@@ -170,6 +176,11 @@ def main():
         errors.extend(f"{name}: {problem}" for problem in page.problems)
         if PLACEHOLDERS.search(" ".join(page.text)):
             errors.append(f"{name}: public template placeholder text")
+
+    for route in ("index.html", "beyond-academia/index.html"):
+        entry = pages.get(root / route)
+        if not entry or entry.field_guide_links != 1:
+            errors.append(f"{route}: expected one link to {FIELD_GUIDE}")
 
     host = urlsplit(args.site_url).netloc
     internal_hosts = {host, "localhost:4000", "127.0.0.1:4000", "0.0.0.0:4000"}

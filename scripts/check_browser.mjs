@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readdir, readFile } from 'node:fs/promises';
 
 const site = process.argv[2] || 'http://127.0.0.1:4000';
+const guideURL = 'https://ruoyuguan.github.io/photography-field-guide/';
 const output = process.argv[3] || 'output/browser-check';
 const photoNames = (await readdir('_portfolio')).filter(name => /\.(md|html)$/.test(name));
 const photoSources = await Promise.all(photoNames.map(name => readFile('_portfolio/' + name, 'utf8')));
@@ -55,6 +56,20 @@ try {
         assert.ok(metrics.colors.every(color => color.valid), `${path}: resolved theme colors ${JSON.stringify(metrics.colors)}`);
         if (photographyHidden) assert.equal(await page.locator('a[href="/portfolio/"]').count(), 0, `${path}: removed photography link`);
         assert.equal(await page.locator('#site-nav a[href="/lab/"]').count(), 1, path);
+        assert.equal(await page.locator(`#site-nav a[href="${guideURL}"]`).count(), 0, 'Guide stays out of the main navigation');
+        if (path === '/') {
+          const intro = page.locator('.page__content p').last();
+          assert.equal(await intro.getByRole('link', { name: 'Photography Field Guide' }).getAttribute('href'), guideURL);
+          assert.equal(await intro.locator('a[href="/beyond-academia/"]').count(), 1);
+        }
+        if (path === '/beyond-academia/') {
+          const card = page.getByRole('article', { name: 'Photography Field Guide' });
+          assert.equal(await card.getByRole('link', { name: /Explore the guide/ }).getAttribute('href'), guideURL);
+          assert.equal(await card.getByRole('link', { name: /View on GitHub/ }).getAttribute('href'), 'https://github.com/ruoyuguan/photography-field-guide');
+          await card.scrollIntoViewIfNeeded();
+          await card.locator('img').evaluate(image => image.decode());
+          assert.ok(await card.locator('img').isVisible(), 'The guide illustration loads outside the withdrawn portfolio');
+        }
         if (path === '/lab/') {
           assert.equal(await page.locator('#site-nav a[aria-current="page"]').getAttribute('href'), path);
           const navigationTitles = await page.locator('#site-nav a').evaluateAll(links => links.map(link => link.textContent.trim()));

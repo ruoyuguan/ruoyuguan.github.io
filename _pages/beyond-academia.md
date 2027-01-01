@@ -30,3 +30,16 @@ I am a specialty-coffee enthusiast and former part-time barista. I enjoy prepari
 I enjoy street and documentary-style photography, capturing everyday life, city scenes, and places I visit. I mainly practice digital photography and have recently begun exploring half-frame film photography.
 
 I also use action cameras for still photography and first-person (POV) videography, particularly when documenting travel, running, and everyday experiences. I prefer natural perspectives, ambient sound, and an unobtrusive approach to recording the world around me.
+
+<article class="field-guide" aria-labelledby="photography-field-guide">
+  <img src="{{ '/images/field-guide-lighthouse.svg' | relative_url }}" alt="The sailboat fits in both frames, but the lighthouse fits only in the wider one." width="368" height="248" loading="lazy" decoding="async">
+  <div>
+    <h3 id="photography-field-guide">Photography Field Guide</h3>
+    <p class="field-guide__tagline">Will the lighthouse fit in the frame?</p>
+    <p>Switch between two sensor sizes to see what stays in the frame. I built this guide for beginners, with interactive diagrams, calculators, and short exercises in English and Simplified Chinese.</p>
+    <div class="field-guide__links">
+      <a href="https://ruoyuguan.github.io/photography-field-guide/">Explore the guide</a>
+      <a href="https://github.com/ruoyuguan/photography-field-guide">View on GitHub</a>
+    </div>
+  </div>
+</article>

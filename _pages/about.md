@@ -16,4 +16,4 @@ My research has resulted in three first-author journal papers, including [a stud
 
 Explore my [Research]({{ '/research/' | relative_url }}), [Publications]({{ '/publications/' | relative_url }}), and [CV]({{ '/cv/' | relative_url }}), including my [Academic CV PDF]({{ '/files/ruoyuguan-cv.pdf' | relative_url }}). You can also find me on [Google Scholar]({{ site.author.googlescholar }}), [ORCID]({{ site.author.orcid }}), and [GitHub](https://github.com/{{ site.author.github }}), or contact me at [{{ site.author.email }}](mailto:{{ site.author.email }}).
 
-Beyond academia, I enjoy distance running, specialty coffee, photography, and videography. I am also a former part-time barista. You can read more on my [Beyond Academia]({{ '/beyond-academia/' | relative_url }}) page.
+Beyond academia, I enjoy distance running, specialty coffee, photography, and videography. I am also a former part-time barista. I created [Photography Field Guide](https://ruoyuguan.github.io/photography-field-guide/), an interactive bilingual resource for learning photography. You can read more on my [Beyond Academia]({{ '/beyond-academia/' | relative_url }}) page.
